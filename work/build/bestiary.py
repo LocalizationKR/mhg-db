@@ -2,6 +2,23 @@
 import os, re
 from common import *
 
+GLINK = {}  # (퀘스트 일본어 이름, 목표 일본어) → 퀘스트 링크 (quests.init_links 가 채움)
+RARE_Q = [("ジャングルの女王", "金リオレイアの討伐"), ("リオレウス討伐指令", "銀リオレウスの討伐"), ("天と地の怒り", "金リオレイアと銀リオレウスの討伐")]
+
+def rare_unlock(mid=None):
+    """리오레우스/리오레이아 희소종 퀘스트 받는 방법"""
+    qs = []
+    for j, g in RARE_Q:
+        if mid == "gold-rathian" and "金" not in g: continue
+        if mid == "silver-rathalos" and "銀" not in g: continue
+        name = T(j, "quest"); tgt = T(g)
+        qs.append((f'<a href="{GLINK[(j, g)]}">「{name}」</a>' if (j, g) in GLINK else f"「{name}」") + f' <span class="meta">({tgt})</span>')
+    return ('<div class="unlock"><b>🔓 퀘스트 받는 방법</b><ul>'
+            + f'<li>집회소 G급 ★8 퀘스트: {", ".join(qs)}</li>'
+            + '<li>같은 이름의 퀘스트가 일반종・아종・희소종 판으로 따로 있으며, 희소종 판은 조건을 채워야 목록에 나타납니다.</li>'
+            + '<li>조건(일본 몬스터헌터 대사전 위키 기준): 키린을 제외한 거의 모든 대형 몬스터를 <b>최대 금관 크기</b>로 토벌하고, 리오레우스・리오레이아의 <b>일반종과 아종 퀘스트</b>를 모두 클리어해야 합니다.</li>'
+            + '<li>출현 조건이 매우 까다로운 몬스터로 알려져 있습니다.</li></ul></div>\n')
+
 SPEC = {
     "조룡종": ["velociprey", "giaprey", "velocidrome", "genprey", "gendrome", "ioprey", "iodrome", "yian-kut-ku", "blue-yian-kut-ku", "gypceros", "purple-gypceros"],
     "비룡종": ["rathian", "pink-rathian", "gold-rathian", "rathalos", "azure-rathalos", "silver-rathalos", "khezu", "red-khezu", "basarios", "gravios", "black-gravios", "monoblos", "white-monoblos", "diablos", "black-diablos"],
@@ -66,6 +83,7 @@ def build():
             src = re.search(r"<sub>\[(.*?)\]</sub>", desc)
             body = re.sub(r"\s*<sub>.*?</sub>", "", desc)
             b += f'<p class="eco">{T(body, "eco")}' + (f' <span class="src">(출처: {H(src.group(1))})</span>' if src else "") + "</p>\n"
+        if mid in ("silver-rathalos", "gold-rathian"): b += rare_unlock(mid)
         if m.get("notes"): b += '<ul class="notes">' + "".join(f"<li>{P(x)}</li>" for x in m["notes"]) + "</ul>\n"
         if m.get("healing"): b += '<p class="note"><b>회복:</b> ' + " ".join(P(x) for x in m["healing"]) + "</p>\n"
         if S(m, "hpSpecial"): b += f'<p class="note">{P(S(m,"hpSpecial"))}</p>\n'

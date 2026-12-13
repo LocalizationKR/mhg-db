@@ -64,6 +64,7 @@ def init_links():
         for n, q in enumerate(r["quests"]):
             j = S(q, "japanese")
             if j and j not in QLINK: QLINK[j] = f"quests.html#{qid(key, gi, n)}"
+            if j and S(q, "goalJapanese"): bestiary.GLINK.setdefault((j, S(q, "goalJapanese")), f"quests.html#{qid(key, gi, n)}")
 
 def quest(q, id_, key, r):
     st = S(q, "stars") or S(r, "stars")
@@ -84,6 +85,8 @@ def quest(q, id_, key, r):
     if S(q, "prerequisitesJapanese"): cond.append("🔓 " + T(S(q, "prerequisitesJapanese")))
     elif S(q, "prerequisites"): cond.append("🔓 " + P(S(q, "prerequisites")))
     if S(q, "detailsJapanese") == "防具未装備": cond.append("⚠️ " + T("防具未装備"))
+    rare = (S(q, "japanese"), S(q, "goalJapanese")) in bestiary.RARE_Q
+    if rare: cond.append("🔓 희소종 출현 조건 필요 (아래 참고)")
     if cond: s += '<p class="qcond"><b>조건</b> ' + '<span class="sep">·</span>'.join(cond) + "</p>"
     info = []
     lm = q.get("largeMonsters") or []
@@ -93,6 +96,7 @@ def quest(q, id_, key, r):
     if S(q, "clientJapanese"): info.append(T(S(q, "clientJapanese")))
     if S(q, "index"): info.append(f'<span class="meta">ID {H(S(q,"index"))}</span>')
     if info: s += '<p class="kv">' + " · ".join(info) + "</p>"
+    if rare: s += bestiary.rare_unlock()
     if S(q, "detailsJapanese") and S(q, "detailsJapanese") != "防具未装備": s += f'<p class="note">{T(S(q,"detailsJapanese"))}</p>'
     for nt in ([S(q, "notes")] if S(q, "notes") else []) + ([S(r, "note")] if S(r, "note") and key == "trainingQuests" else []): s += f'<p class="note">{P(nt)}</p>'
     # 몬스터 체력 (퀘스트 레벨)
