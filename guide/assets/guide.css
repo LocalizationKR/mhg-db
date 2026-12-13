@@ -577,3 +577,4 @@ img.mhl:not(.big) { width:28px; height:28px; object-fit:contain; }
 .ingidx td:first-child{white-space:nowrap}
 .unlock{margin:8px 0;padding:8px 12px;border:1px solid var(--line,#5a4a30);border-left:4px solid #d9a441;border-radius:6px;background:rgba(217,164,65,.08)}
 .unlock ul{margin:4px 0 0;padding-left:20px}
+.howto{margin-top:4px;font-size:12.5px;line-height:1.5;color:var(--sub);white-space:normal}

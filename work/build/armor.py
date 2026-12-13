@@ -149,9 +149,31 @@ def set_summary(st, tree):
     s += ('<ul class="actsk">' + "".join(act) + "</ul>") if act else '<div class="sumrow note">세트만으로 발동하는 스킬은 없습니다.</div>'
     return s + "</div>"
 
+# 특수 피어스 얻는 법 (게임 텍스트・퀘스트 자료로 확인한 것 + 일본 대사전 위키)
+def _q(j):
+    import quests
+    u = quests.QLINK.get(j)
+    return f'<a href="{u}">「{T(j, "quest")}」</a>' if u else f"「{T(j, 'quest')}」"
+
+def _m(j): return ILink(j, TJ(j, "", "armor-mat"))
+
+def howto(j):
+    if j in ("剣聖のピアス", "剛弾のピアス"):
+        return (f'무구점에서 생산. 소재 중 {_m("老山龍の爪")}는 마을 긴급 퀘스트 {_q("巨大龍の侵攻")}(라오샨룽)에서만 나옵니다. '
+                '이 퀘스트는 <b>마을 퀘스트 전부 + 훈련소 퀘스트 전부</b>를 클리어해야 열리므로, 사실상 훈련소 전부 클리어가 조건입니다. '
+                f'나머지 소재는 {_m("白銀の角")}(모노블로스 아종), {_m("蒼火竜の翼")}(리오레우스 아종), {_m("桜火竜の棘")}(리오레이아 아종)입니다.')
+    if j == "ハヤテのピアス":
+        return ('생산할 수 없습니다. <b>모든 비룡을 각각 20마리 이상</b> 토벌한 뒤 코코트 마을 촌장(또는 미나가르데 장로)에게 말을 걸면 '
+                '선물로 받습니다. (게임 대사로 확인)')
+    if j in ("達人のピアス", "力のピアス", "命のピアス", "技のピアス", "凄腕のピアス"):
+        return '훈련소 전용 장비입니다. 훈련소 퀘스트에서 정해진 장비로만 빌려 쓰며, 생산하거나 가질 수 없습니다.'
+    if j == "護りのピアス":
+        return '특별한 해금 조건 없이 표의 소재로 생산합니다. 초반부터 만들 수 있는 피어스입니다.'
+    return ""
+
 def armor_row(p):
     a = p.a
-    cells = [Ico(RC(a.get("rarity")), PARTS[p.part]) + "<b>" + TJ(S(a, "japanese"), "", "armor") + "</b>" + (f'<div class="note">{HR(a.get("rankNum"))}</div>' if HR(a.get("rankNum")) else ""),
+    cells = [Ico(RC(a.get("rarity")), PARTS[p.part]) + "<b>" + TJ(S(a, "japanese"), "", "armor") + "</b>" + (f'<div class="note">{HR(a.get("rankNum"))}</div>' if HR(a.get("rankNum")) else "") + (f'<div class="howto">🔑 {howto(S(a,"japanese"))}</div>' if howto(S(a, "japanese")) else ""),
              kind(a), Rar(S(a, "rarity")), H(S(a, "def")), res_spans(a.get("res", [0, 0, 0, 0])), skill_pts(a.get("skills", []), "<br>", True),
              Mats(a.get("mats"), "armor-mat"), Money(S(a, "forge"))]
     return f'<tr id="{p.id}">' + "".join(f"<td>{c}</td>" for c in cells) + "</tr>\n"
@@ -212,14 +234,21 @@ def build():
         s += f'<div class="card part"><h2>{Ico("white", CLS_ICON[c], " big")}{CLS_NAME[c]}</h2><div class="vtabs">'
         s += "".join(f'<a class="tab" href="armor-{CLS_FILE[c]}-r{r}.html">{Ico(RC(r), "torso")}레어 {r} <span class="meta">{len([x for x in by[c][r] if len(x) > 1])}세트</span></a>' for r in rars_by[c])
         s += "</div></div>"
-    s += '</div>\n<section class="grp idx"><h2>검색 결과</h2>' + Table("ft", "이름", "세트", "부위", "레어", "스킬")
+    s += '</div>\n'
+    sp = [p for p in allp if howto(p.name)]
+    s += '<section class="grp card" id="special"><h2>🔑 특수 피어스 얻는 법</h2>' + Table("ft", "이름", "스킬", "얻는 법")
+    for p in sp:
+        s += f'<tr><td><a href="{link.get(p.id, "#")}">{Ico(RC(p.a.get("rarity")), PARTS[p.part])}{TJ(p.name)}</a></td><td>{skill_pts(p.a.get("skills", []), "<br>", False)}</td><td>{howto(p.name)}</td></tr>\n'
+    s += TEND + '<p class="note">출처: 게임 텍스트(촌장 대사・퀘스트 조건), 일본 <a href="https://wikiwiki.jp/nenaiko/%E9%98%B2%E5%85%B7/%E3%83%94%E3%82%A2%E3%82%B9" target="_blank" rel="noopener">몬스터헌터 대사전 위키</a>. '
+    s += '빨강・파랑・노랑・검정 피어스(G・S 포함)는 일반 생산 장비라 조건이 없습니다.</p></section>\n'
+    s += '<section class="grp idx"><h2>검색 결과</h2>' + Table("ft", "이름", "세트", "부위", "레어", "스킬")
     setof = {}
     for st in sets:
         for p in st: setof[p.id] = set_name(st) if len(st) > 1 else "-"
     for p in allp:
         s += f'<tr><td><a href="{link.get(p.id, "#")}">{Ico(RC(p.a.get("rarity")), PARTS[p.part])}{TJ(p.name)}</a></td><td>{H(setof.get(p.id, "-"))}</td><td>{PART_KO[p.part]}</td><td>{Rar(S(p.a,"rarity"))}</td><td>{skill_pts(p.a.get("skills", []), " ", False)}</td></tr>\n'
     s += TEND + "</section>\n"
-    s += "<style>section.idx{display:none}body.searching section.idx{display:block}</style>\n"
+    s += "<style>section.idx{display:none}body.searching section.idx{display:block}body.searching #special{display:none}#special td{white-space:normal}#special td:nth-child(2){white-space:nowrap}#special td:last-child{min-width:420px;line-height:1.6}#special .mat-ja,#special td:last-child .ja{display:none}</style>\n"
     write("armor.html", s + foot())
     return link, allp, sets
 
