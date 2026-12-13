@@ -97,7 +97,7 @@ def write(name, text):
 # ---------- 틀 ----------
 NAV = [("index.html", "홈"), ("weapons.html", "무기"), ("armor.html", "방어구"), ("armor-skills.html", "스킬"),
        ("items.html", "아이템"), ("bestiary.html", "몬스터"), ("quests.html", "퀘스트"), ("maps.html", "지역"),
-       ("meals.html", "식사"), ("simulator.html", "장비 시뮬")]
+       ("meals.html", "식사"), ("simulator.html", "장비 시뮬"), ("patch.html", "한글 패치")]
 FAV = '<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png">'
 CSP = "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self' file:; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' data: file:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'\">"
 
