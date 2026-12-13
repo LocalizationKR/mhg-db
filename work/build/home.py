@@ -25,9 +25,8 @@ a.cardlink span { color: var(--sub); }
 
 def build():
     s = head("index.html", SITE, extra_head=STYLE).replace(f"<h1>{SITE}</h1>", f'<h1 class="timg"><img class="mhl big" src="images/mhg_logo.png" alt="" aria-hidden="true">{SITE}</h1>', 1)
-    s += ('<div class="intro"><p><b>몬스터헌터G (Wii)</b>는 2009년 캡콤이 <b>Wii</b>로 일본에서 발매한 수렵 액션 게임입니다. '
-          'PS2 「몬스터헌터G」에 더 강한 <b>G급</b> 퀘스트와 몬스터를 더한 판으로, 코코트 마을과 미나가르데를 거점으로 몬스터를 사냥하고 소재로 무기와 방어구를 만듭니다.</p>'
-          '<p>*이 게임을 즐기는 분들의 플레이에 도움을 드리기 위한 한국어 Wiki 사이트입니다. 이름은 Wii 몬스터헌터G 한글 패치 표기를 따릅니다.</p></div>\n<div class="cards">')
+    s += ('<div class="intro"><p><b>몬스터헌터G(Wii)</b>는 캡콤이 2009년 일본에 출시한 PS2판 기반의 수렵 액션 게임입니다. 코코트 마을과 미나가르데를 거점으로 G급 퀘스트에 도전하고, 몬스터 소재로 무기와 방어구를 제작합니다.</p>'
+          '<p>*이 게임을 즐기는 분들의 플레이에 도움을 드리기 위한 한국어 Wiki 사이트입니다.</p></div>\n<div class="cards">')
     for href, ico, t, d in CARDS: s += f'<a class="cardlink" href="{href}"><b>{ico}{t}</b><span>{d}</span></a>\n'
     s += "</div>\n"
     write("index.html", s + foot())
