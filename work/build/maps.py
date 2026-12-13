@@ -9,6 +9,8 @@ def kind_group(nm):
     if re.search("광석|곤충|벌레|뼈|알|둥지|배설물|자갈|거미|사체|화석|원석", nm): return 1
     return 2
 
+EMO = {"forest-and-hills": "🌳", "jungle": "🌴", "desert": "🏜️", "swamp": "🌫️", "volcano": "🌋", "fort": "🛡️", "castle-schrade": "🏰"}
+
 def items(lst): return [[Tk(S(d, "japanese"), "map"), int(d["percent"]) if str(d.get("percent", "")).isdigit() else 0] for d in lst or []]
 
 def pt_js(nm, icon, zone, no, mname, spot):
@@ -25,8 +27,8 @@ def build():
     mp = {}; body = ""; regions = []
     for loc in data:
         slug = Slug(S(loc, "name")); lname = Tk(S(loc, "japanese"), "map")
-        regions.append((f"loc-{slug}", lname))
-        body += f'<section class="grp loc' + (" off" if len(regions) > 1 else "") + f'" id="loc-{slug}"><h2>{H(lname)} <span class="ja">{H(S(loc,"japanese"))}</span></h2>\n'
+        regions.append((f"loc-{slug}", lname, EMO.get(slug, "")))
+        body += f'<section class="grp loc' + (" off" if len(regions) > 1 else "") + f'" id="loc-{slug}"><h2>{EMO.get(slug, "")} {H(lname)} <span class="ja">{H(S(loc,"japanese"))}</span></h2>\n'
         spots = [(S(z, "zoneJapanese"), sp) for z in loc.get("zones", []) for sp in z.get("spots", [])]
         drawn = [x for x in spots if "spotName" not in x[1]]
         hidden = [x for x in spots if "spotName" in x[1]]
@@ -48,7 +50,7 @@ def build():
             body += "</div></div>"
         body += "</div></div></div>\n</section>\n"
     s = head("maps.html", "지역 채집", "지도 위 <b>아이콘을 누르면</b> 그 채집 포인트에서 나오는 아이템과 확률이 나옵니다. 등급(하위・상위・G급・훈련)과 포인트 종류를 고르고, 아이템 이름을 넣으면 그 아이템이 나오는 포인트만 빛납니다.")
-    s += '<div class="mregion">' + "".join(f'<button type="button" class="rg' + (" on" if i == 0 else "") + f'" data-loc="{g}"><span>{H(n)}</span><i class="hitn"></i></button>' for i, (g, n) in enumerate(regions)) + "</div>\n"
+    s += '<div class="mregion">' + "".join(f'<button type="button" class="rg' + (" on" if i == 0 else "") + f'" data-loc="{g}"><span class="emo" style="font-size:26px;line-height:1.2">{e}</span><span>{H(n)}</span><i class="hitn"></i></button>' for i, (g, n, e) in enumerate(regions)) + "</div>\n"
     s += '<div class="mfilter"><div class="mrow"><span class="mlab">등급</span>' + "".join(f'<button type="button" class="mchip rk' + (" on" if i == 0 else "") + f'" data-r="{i}">{n}</button>' for i, (_, n) in enumerate(RANKS)) + "</div>"
     s += '<div class="mrow"><span class="mlab">종류</span><button type="button" class="mchip all" data-all="1">모두 켜기</button><button type="button" class="mchip all" data-all="0">모두 끄기</button></div>'
     for gi in range(3):

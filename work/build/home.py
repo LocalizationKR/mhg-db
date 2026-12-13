@@ -3,7 +3,6 @@ from common import *
 
 CARDS = [
     ("weapons.html", Ico("white", "great-sword"), "무기", "7종 무기의 강화 트리 (생산 → 최종 강화), 눌러서 성능・소재 확인"),
-    ("weapons-table.html", Ico("white", "sns"), "무기 표", "무기 종류별 전체 표 (공격력・속성・예리도・탄)"),
     ("armor.html", Ico("white", "torso"), "방어구", "검사・거너 레어별 세트, 방어력・내성・스킬 합계"),
     ("armor-skills.html", Ico("cyan", "gem"), "스킬", "스킬 계통별 발동 포인트와 실제 효과"),
     ("items.html", Ico("green", "jar"), "아이템", "게임 속 설명, 매매 가격, 실제 효과와 입수 방법"),
