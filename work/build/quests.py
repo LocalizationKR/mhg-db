@@ -68,7 +68,7 @@ def init_links():
 def quest(q, id_, key, r):
     st = S(q, "stars") or S(r, "stars")
     title = T(S(q, "japanese"), "quest") if S(q, "japanese") else T(S(q, "weaponJapanese"))
-    s = f'<details class="q" id="{id_}"><summary><span class="qs">{stars(st) if key != "trainingQuests" else IcoCls(S(q,"weaponIcon"))}</span><span class="qt"><b>{title}</b></span>'
+    s = f'<details class="q" id="{id_}"><summary><span class="qs">{stars(st) if key != "trainingQuests" else IcoCls(S(q,"weaponIcon"))}</span><span class="qt">{"📌 " if q.get("key") else ""}<b>{title}</b></span>'
     meta = []
     if S(q, "areaJapanese") or S(r, "areaJapanese"): meta.append(T(S(q, "areaJapanese") or S(r, "areaJapanese")))
     if S(q, "time") not in ("", "??"): meta.append(f'{H(S(q,"time"))}분')
@@ -78,11 +78,11 @@ def quest(q, id_, key, r):
     s += f'<span class="qm">{" · ".join(meta)}</span></summary>\n<div class="qb">'
     if S(q, "goalJapanese"): s += f'<p class="goals"><span class="gl">{TYPE.get(S(q,"type"), "목표")}</span> {TJ(S(q,"goalJapanese"), where="goal")}</p>'
     cond = []
-    if q.get("key"): cond.append("🔑 긴급 퀘스트 해금에 필요한 키 퀘스트")
+    if q.get("key"): cond.append("📌 긴급 퀘스트가 열리는 조건 퀘스트")
     if S(q, "hrRequire"): cond.append(f'🎖️ HR {H(S(q,"hrRequire"))} 이상')
     if S(q, "hrRange"): cond.append(f'🎖️ HR {H(S(q,"hrRange"))}')
-    if S(q, "prerequisitesJapanese"): cond.append("📌 " + T(S(q, "prerequisitesJapanese")))
-    elif S(q, "prerequisites"): cond.append("📌 " + P(S(q, "prerequisites")))
+    if S(q, "prerequisitesJapanese"): cond.append("🔓 " + T(S(q, "prerequisitesJapanese")))
+    elif S(q, "prerequisites"): cond.append("🔓 " + P(S(q, "prerequisites")))
     if S(q, "detailsJapanese") == "防具未装備": cond.append("⚠️ " + T("防具未装備"))
     if cond: s += '<p class="qcond"><b>조건</b> ' + '<span class="sep">·</span>'.join(cond) + "</p>"
     info = []
@@ -115,7 +115,7 @@ def quest(q, id_, key, r):
 
 def build():
     gs = groups()
-    s = head("quests.html", "퀘스트", "먼저 <b>마을・집회소・훈련소・이벤트</b>를 고르고 다음에 ★ 등급을 고르세요. 줄을 누르면 목표・조건・몬스터 체력・보수가 펼쳐집니다. 퀘스트 이름・목표는 한글 패치 표기. 검색하면 모든 분류에서 찾습니다.", True)
+    s = head("quests.html", "퀘스트", "먼저 <b>마을・집회소・훈련소・이벤트</b>를 고르고 다음에 ★ 등급을 고르세요. 줄을 누르면 목표・조건・몬스터 체력・보수가 펼쳐집니다. 📌는 클리어해야 긴급 퀘스트가 열리는 퀘스트. 퀘스트 이름・목표는 한글 패치 표기. 검색하면 모든 분류에서 찾습니다.", True)
     cats = []
     for key, gi, title, r in gs:
         if key not in cats: cats.append(key)
