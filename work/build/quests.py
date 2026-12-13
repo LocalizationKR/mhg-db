@@ -68,7 +68,7 @@ def init_links():
 def quest(q, id_, key, r):
     st = S(q, "stars") or S(r, "stars")
     title = T(S(q, "japanese"), "quest") if S(q, "japanese") else T(S(q, "weaponJapanese"))
-    s = f'<details class="q" id="{id_}"><summary><span class="qs">{stars(st) if key != "trainingQuests" else IcoCls(S(q,"weaponIcon"))}</span><span class="qt"><b>{title}</b>{" 📌" if q.get("key") else ""}</span>'
+    s = f'<details class="q" id="{id_}"><summary><span class="qs">{stars(st) if key != "trainingQuests" else IcoCls(S(q,"weaponIcon"))}</span><span class="qt"><b>{title}</b>{" 🗝️" if q.get("key") else ""}</span>'
     meta = []
     if S(q, "areaJapanese") or S(r, "areaJapanese"): meta.append(T(S(q, "areaJapanese") or S(r, "areaJapanese")))
     if S(q, "time") not in ("", "??"): meta.append(f'{H(S(q,"time"))}분')
@@ -78,7 +78,7 @@ def quest(q, id_, key, r):
     s += f'<span class="qm">{" · ".join(meta)}</span></summary>\n<div class="qb">'
     if S(q, "goalJapanese"): s += f'<p class="goals"><span class="gl">{TYPE.get(S(q,"type"), "목표")}</span> {TJ(S(q,"goalJapanese"), where="goal")}</p>'
     cond = []
-    if q.get("key"): cond.append("📌 키 퀘스트 (클리어하면 긴급 퀘스트가 열림)")
+    if q.get("key"): cond.append("🗝️ 키 퀘스트 (클리어하면 긴급 퀘스트가 열림)")
     if S(q, "hrRequire"): cond.append(f'🎖️ HR {H(S(q,"hrRequire"))} 이상')
     if S(q, "hrRange"): cond.append(f'🎖️ HR {H(S(q,"hrRange"))}')
     if S(q, "prerequisitesJapanese"): cond.append("🔓 " + T(S(q, "prerequisitesJapanese")))
@@ -115,7 +115,7 @@ def quest(q, id_, key, r):
 
 def build():
     gs = groups()
-    s = head("quests.html", "퀘스트 목록", "퀘스트 항목을 클릭하면 목표・수행 조건・몬스터 체력・보수 등 상세 정보를 확인 할 수 있습니다.<br>📌 표시가 있는 퀘스트는 키 퀘스트입니다.", True)
+    s = head("quests.html", "퀘스트 목록", "퀘스트 항목을 클릭하면 목표・수행 조건・몬스터 체력・보수 등 상세 정보를 확인 할 수 있습니다.<br>🗝️ 표시가 있는 퀘스트는 키 퀘스트입니다.", True)
     cats = []
     for key, gi, title, r in gs:
         if key not in cats: cats.append(key)
