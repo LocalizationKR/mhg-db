@@ -20,13 +20,13 @@ def rank_of(res_ja):
 
 def build():
     data = load("meals")
-    s = head("meals.html", "식사", "집회소 숙소(방 등급)에 따라 주방 아이루가 쓰는 식재료가 달라집니다. 식재료는 <b>종류</b>로 나뉘고, 두 종류를 고르면 아래 조합표대로 효과가 붙습니다. 방 이름 옆은 숙소를 빌릴 수 있는 HR.", True)
+    s = head("meals.html", "식사", "집회소 숙소(방 등급)에 따라 주방 아이루가 쓰는 식재료가 달라집니다. 식재료는 <b>종류</b>로 나뉘고, 두 종류를 고르면 아래 조합표대로 효과가 붙습니다. 방 이름 옆은 그 숙소를 빌릴 수 있는 HR.", True)
     s += '<div class="gtabs seas" data-g="room">'
     for i, r in enumerate(data):
-        s += TabBtn("data-t", i, IcoCls(S(r, "icon")) + T(S(r, "japanese")) + (f' <span class="cnt">HR{H(S(r,"rank"))}</span>' if S(r, "rank") not in ("", "0") else ""))
+        s += TabBtn("data-t", i, IcoCls(S(r, "icon")) + T(S(r, "japanese")) + (f' <span class="cnt">HR{H(S(r,"rank"))} 이상 부터</span>' if S(r, "rank") not in ("", "0") else ' <span class="cnt">처음부터</span>'))
     s += "</div>\n"
     for i, r in enumerate(data):
-        s += f'<section class="grp gpanel{Off(i)}" data-g="room" data-t="{i}"><h2>{IcoCls(S(r,"icon"), " big")}{TJ(S(r,"japanese"))} <span class="meta">' + (f'HR {H(S(r,"rank"))} 이상' if S(r, "rank") not in ("", "0") else "처음부터") + "</span></h2>\n"
+        s += f'<section class="grp gpanel{Off(i)}" data-g="room" data-t="{i}"><h2>{IcoCls(S(r,"icon"), " big")}{TJ(S(r,"japanese"))} <span class="meta">' + (f'HR{H(S(r,"rank"))} 이상 부터' if S(r, "rank") not in ("", "0") else "처음부터") + "</span></h2>\n"
         s += "<h3>식재료</h3>" + Table("ft meals", "종류", "식재료")
         for k, n in CATS:
             ings = r.get(k) or []
