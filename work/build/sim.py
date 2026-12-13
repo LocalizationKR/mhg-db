@@ -40,7 +40,7 @@ def build(allp):
     v = time.strftime("%Y%m%d%H%M")
     with open(os.path.join(OUT, "assets", "sim-data.js"), "w", encoding="utf-8") as f:
         f.write("window.SIMD=" + Js({"a": rows, "d": [], "s": sl}) + ";\n")
-    s = head("simulator.html", "방어구 조합 검색", "원하는 스킬을 선택하면 방어구 5부위를 조합해 해당 스킬이 모두 발동하는 장비 구성을 찾아줍니다. MHG에는 슬롯과 장식주가 없으므로 방어구 자체의 스킬 포인트만으로 계산합니다.<br>※ 훈련소 전용 장비는 검색 대상에서 제외됩니다.", extra_head=STYLE)
+    s = head("simulator.html", "방어구 조합 검색", "원하는 스킬을 선택하면 방어구 5부위를 조합해 해당 스킬이 모두 발동하는 장비 구성을 찾아줍니다.<br>MHG에는 슬롯과 장식주가 없으므로 방어구 자체의 스킬 포인트만으로 계산합니다.<br>※ 훈련소 전용 장비는 검색 대상에서 제외됩니다.", extra_head=STYLE)
     s = s.replace("<h1>방어구 조합 검색</h1>", "<h1>방어구 조합 검색<span class=\"alpha\">알파 버전</span></h1>")
     s += BODY + '<p class="note">방어구 수치는 이 사이트의 방어구 페이지와 같은 자료입니다. 동계통배가는 부위마다 몸통 방어구 포인트를 한 번 더 더하고, 동계통＋1/＋2 는 몸통 방어구에 있는 모든 스킬 포인트에 1/2를 더합니다. 알파 버전이라 결과가 틀릴 수 있습니다.</p>'
     scripts = "".join(f'<script src="assets/{n}?v={v}"></script>\n' for n in ("sim-data.js", "sim-core.js", "sim.js"))
