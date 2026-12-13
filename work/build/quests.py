@@ -115,7 +115,7 @@ def quest(q, id_, key, r):
 
 def build():
     gs = groups()
-    s = head("quests.html", "퀘스트 목록", "먼저 마을・집회소・훈련소・이벤트 중 하나를 선택한 다음 ★ 등급을 선택하세요.<br>퀘스트 항목을 클릭하면 목표・수행 조건・몬스터 체력・보수가 펼쳐집니다.<br>📌 표시는 해당 퀘스트를 클리어해야 긴급 퀘스트가 등장한다는 의미입니다.<br>퀘스트 이름과 목표는 한글 패치 표기를 따릅니다.<br>검색하면 모든 분류의 퀘스트를 한 번에 찾을 수 있습니다.", True)
+    s = head("quests.html", "퀘스트 목록", "퀘스트 항목을 클릭하면 목표・수행 조건・몬스터 체력・보수 등 상세 정보를 확인 할 수 있습니다.<br>📌 표시가 있는 퀘스트는 긴급 퀘스트입니다.", True)
     cats = []
     for key, gi, title, r in gs:
         if key not in cats: cats.append(key)

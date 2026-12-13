@@ -62,7 +62,7 @@ def info(it):
 
 def build():
     data = [it for it in load("items") if not it.get("hide")]
-    s = head("items.html", "아이템", "용도에 따라 탭을 구분했습니다. 「게임 설명」에는 한글 패치 문장을 수록했으며, 오른쪽 탭에는 효과・상점・조합・채집・몬스터 소재・퀘스트 보수 정보를 정리했습니다. 검색하면 모든 탭의 내용을 한 번에 찾을 수 있습니다.", True)
+    s = head("items.html", "아이템", "몬스터헌터G의 효과, 상점, 조합, 채집, 몬스터 소재, 퀘스트 보수 정보를 한곳에 정리했습니다. 검색을 통해 모든 탭의 정보를 한 번에 찾아볼 수 있습니다.", True)
     cats = {i: [] for i in range(4)}
     for it in data: cats[cat_of(it)].append(it)
     s += '<div class="vtabs ctabs">' + "".join(TabBtn("data-c", i, f'<i class="ico {ic}"></i>{n} <span class="cnt">{len(cats[i])}</span>') for i, (n, ic, _) in enumerate(CATS)) + "</div>\n"
