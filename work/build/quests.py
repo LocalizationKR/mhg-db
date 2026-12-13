@@ -68,7 +68,7 @@ def init_links():
 def quest(q, id_, key, r):
     st = S(q, "stars") or S(r, "stars")
     title = T(S(q, "japanese"), "quest") if S(q, "japanese") else T(S(q, "weaponJapanese"))
-    s = f'<details class="q" id="{id_}"><summary><span class="qs">{stars(st) if key != "trainingQuests" else IcoCls(S(q,"weaponIcon"))}</span><span class="qt">{"📌 " if q.get("key") else ""}<b>{title}</b></span>'
+    s = f'<details class="q" id="{id_}"><summary><span class="qs">{stars(st) if key != "trainingQuests" else IcoCls(S(q,"weaponIcon"))}</span><span class="qt"><b>{title}</b>{" 📌" if q.get("key") else ""}</span>'
     meta = []
     if S(q, "areaJapanese") or S(r, "areaJapanese"): meta.append(T(S(q, "areaJapanese") or S(r, "areaJapanese")))
     if S(q, "time") not in ("", "??"): meta.append(f'{H(S(q,"time"))}분')
