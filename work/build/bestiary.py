@@ -1,0 +1,120 @@
+"""몬스터 페이지 (MH2 DB Bestiary 를 MHG 자료 구조에 맞춰 옮김)"""
+import os, re
+from common import *
+
+SPEC = {
+    "조룡종": ["velociprey", "giaprey", "velocidrome", "genprey", "gendrome", "ioprey", "iodrome", "yian-kut-ku", "blue-yian-kut-ku", "gypceros", "purple-gypceros"],
+    "비룡종": ["rathian", "pink-rathian", "gold-rathian", "rathalos", "azure-rathalos", "silver-rathalos", "khezu", "red-khezu", "basarios", "gravios", "black-gravios", "monoblos", "white-monoblos", "diablos", "black-diablos"],
+    "어룡종": ["cephalos", "cephadrome", "plesioth", "green-plesioth"],
+    "고룡종": ["kirin", "lao-shan-lung", "ashen-lao-shan-lung", "fatalis", "crimson-fatalis"],
+    "아수종・갑충종": ["bullfango", "vespoid", "hornetaur"],
+    "초식종・수인종": ["kelbi", "mosswine", "aptonoth", "apceros", "felyne", "melynx"],
+}
+HZ_HEAD = ["베기", "타격", "탄", "화", "수", "뇌", "용"]
+ST_NAME = {"poison": "독", "paralysis": "마비", "sleep": "수면", "stun": "기절"}
+RANK_KO = {"Village": "마을", "Low Rank": "하위", "High Rank": "상위", "G Rank": "G급", "Event": "이벤트"}
+
+# 영어 이름 → 일본어 (퀘스트・보수 분류에서 씀)
+def en_map():
+    return {S(m, "name"): S(m, "japanese") for m in load("monsters")}
+
+def star_row(v, names):
+    s = ""
+    for i, n in enumerate(names):
+        if i >= len(v): break
+        k = int(v[i]); s += f'<span class="star">{n} <b>{"★"*k}<i>{"☆"*max(0, 3-k)}</i></b></span>'
+    return s + "<br>"
+
+def hitzones(hz):
+    s = Table("st hz", "부위", *HZ_HEAD)
+    for h in hz:
+        z = [str(x) for x in h.get("zones", [])]
+        cells = [TJ(S(h, "japanese"), where="hitzone")]
+        for i in range(7):
+            v = z[i] if i < len(z) else ""
+            try: n = int(v)
+            except ValueError: n = 0
+            cells.append(f'<b class="hi">{H(v)}</b>' if (i < 3 and n >= 45) or (i >= 3 and n >= 25) else H(v))
+        s += Tr(*cells)
+    return s + TEND
+
+def reward_table(head, mats):
+    s = '<table class="rw">' + (f"<caption>{head}</caption>" if head else "")
+    for d in mats:
+        j = MatJ(d)
+        s += f'<tr><td>{ILink(j, IcoCls(ITEM_ICON.get(j, "")) + TJ(j, where="carve"))}</td><td class="num">{H(S(d, "p") or S(d, "percent"))}%</td></tr>'
+    return s + "</table>"
+
+def build():
+    data = load("monsters")
+    spec_of = {mid: i for i, ids in enumerate(SPEC.values()) for mid in ids}
+    names = list(SPEC)
+    tiles = [[] for _ in range(len(names) + 1)]
+    pops = []
+    for m in data:
+        mid = S(m, "id"); sp = spec_of.get(mid, len(names))
+        img = f"images/monsters/{S(m,'image')}.jpg"
+        if not os.path.exists(os.path.join(OUT, img)): img = ""
+        size = "소형" if S(m, "category") == "0" else "대형"
+        g = ' <span class="tag">G</span>' if m.get("gOnly") else ""
+        tiles[sp].append(f'<button type="button" class="wn mon" data-w="{H(mid)}">' + (f'<img src="{img}" alt="" loading="lazy">' if img else '<span class="noimg"></span>')
+                         + f'<span class="nm">{T(S(m,"japanese"),"monster")}</span><span class="mt">{size}{" · G급 추가" if m.get("gOnly") else ""}</span></button>')
+        b = '<div class="mon-head">' + (f'<img src="{img}" alt="">' if img else "") + f'<div><b class="wd-name">{T(S(m,"japanese"))}{g}</b><div class="wd-ja">{H(S(m,"japanese"))}</div>'
+        b += f'<div class="meta">{names[sp] + " · " if sp < len(names) else ""}{size} · 기본 체력 {H(S(m,"baseHP"))}</div></div></div>\n'
+        desc = S(m, "descriptionJapanese")
+        if desc:
+            src = re.search(r"<sub>\[(.*?)\]</sub>", desc)
+            body = re.sub(r"\s*<sub>.*?</sub>", "", desc)
+            b += f'<p class="eco">{T(body, "eco")}' + (f' <span class="src">(출처: {H(src.group(1))})</span>' if src else "") + "</p>\n"
+        if m.get("notes"): b += '<ul class="notes">' + "".join(f"<li>{P(x)}</li>" for x in m["notes"]) + "</ul>\n"
+        if m.get("healing"): b += '<p class="note"><b>회복:</b> ' + " ".join(P(x) for x in m["healing"]) + "</p>\n"
+        if S(m, "hpSpecial"): b += f'<p class="note">{P(S(m,"hpSpecial"))}</p>\n'
+        st = m.get("stars")
+        if st:
+            b += '<div class="stars">' + star_row(st.get("weapons", []), ["베기", "타격", "탄"]) + star_row(st.get("elements", []), ["화", "수", "뇌", "용"]) + star_row(st.get("statuses", []), ["독", "마비", "수면"]) + "</div>\n"
+        kv = []
+        rg = m.get("rage")
+        if rg: kv.append(f'분노 시: 공격 ×{H(S(rg,"attack"))} · 방어 ×{H(S(rg,"defense"))} · 속도 ×{H(S(rg,"speed"))}')
+        sz = m.get("sizes")
+        if isinstance(sz, dict) and sz.get("base"): kv.append(f'크기: 기준 {H(sz["base"])} · 은관 ≥{H(sz.get("silver"))} · 금관 ≥{H(sz.get("gold"))} cm')
+        if kv: b += '<p class="kv">' + "　".join(kv) + "</p>\n"
+        if m.get("hitzones"):
+            b += "<h3>육질</h3>" + hitzones(m["hitzones"])
+            for alt in m.get("hitzonesAlt", []):
+                b += f'<h4>{T(S(alt,"japanese"))}</h4>' + hitzones(alt.get("hitzones", []))
+        if m.get("status"):
+            b += "<h3>상태이상</h3>" + Table("st", "상태", "내성 (1회째 → 이후)", "지속 시간(초)", "축적 감소 (양/초)", "피해")
+            for t in m["status"]:
+                nm = ST_NAME.get(S(t, "name"), H(S(t, "title")))
+                if t.get("immune"): b += Tr(nm, "무효", "-", "-", "-"); continue
+                tol = t.get("tolerance") or []
+                b += Tr(nm, H(" → ".join(str(x) for x in tol)) or "-", Num(S(t, "duration")), Num(S(t, "recovery")), Num(S(t, "damage")))
+            b += TEND
+        if m.get("carves"):
+            cc = []
+            for k in ("carveCount", "tailCarveCount", "backCarveCount"):
+                if S(m, k): cc.append({"carveCount": "본체", "tailCarveCount": "꼬리", "backCarveCount": "등"}[k] + f" {H(S(m,k))}회")
+            b += "<h3>갈무리" + (f' <span class="meta">({" · ".join(cc)})</span>' if cc else "") + '</h3><div class="cols">'
+            for r in m["carves"]:
+                b += f'<div class="col"><h4>{RANK_KO.get(S(r,"rank"), H(S(r,"rank")))}</h4>'
+                for s in r.get("sources", []): b += reward_table(T(S(s, "japanese")), s.get("materials", []))
+                b += "</div>"
+            b += "</div>\n"
+        if m.get("stats"):
+            b += '<h3>레벨별 체력・배율</h3><p class="meta">퀘스트마다 정해진 레벨이 쓰입니다. 공격・방어는 기본값에 곱하는 배율(방어가 낮을수록 잘 들어감).</p>' + Table("st", "레벨", "체력", "공격", "방어")
+            for x in m["stats"]: b += Tr(H(S(x, "l")), H(S(x, "h")), "×" + H(S(x, "a")), "×" + H(S(x, "d")))
+            b += TEND
+        if m.get("attacks"):
+            b += "<h3>공격</h3>" + Table("st", "이름", "공격력", "충격", "기절치", "속성")
+            for t in m["attacks"]:
+                b += Tr(TJ(S(t, "japanese"), where="attack"), Num(S(t, "attack")), Num(S(t, "impact")), Num(S(t, "knockout")), AttrChip(S(t, "attribute")) if S(t, "attribute") else "-")
+            b += TEND
+        pops.append(Js(mid) + ":" + Js(b))
+    s = head("bestiary.html", "몬스터", "종족별 탭에서 몬스터를 고르고 <b>그림을 누르면</b> 생태・약점・육질・상태이상・갈무리・레벨별 체력・공격이 나옵니다. 생태 설명은 한글 패치 「몬스터 생태」 문장, 육질은 숫자가 클수록 잘 들어갑니다. <span class=\"tag\">G</span>는 G급에서 추가된 몬스터.")
+    s += SearchBox("몬스터 이름 찾기") + '<div class="vtabs wtabs">'
+    for i, n in enumerate(names): s += TabBtn("data-c", i, f'{n} <span class="cnt">{len(tiles[i])}</span>')
+    s += "</div>\n"
+    for i, n in enumerate(names): s += f'<section class="wcls{Off(i)}" data-c="{i}"><h2>{n}</h2><div class="mongrid">{"".join(tiles[i])}</div></section>\n'
+    if tiles[-1]: s += f'<section class="wcls off" data-c="{len(names)}"><div class="mongrid">{"".join(tiles[-1])}</div></section>'
+    s += Popup(True) + "<script>window.WD={" + ",".join(pops) + "};</script>\n"
+    write("bestiary.html", s + foot())

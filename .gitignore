@@ -1,0 +1,5 @@
+# 공략 사이트(guide/)와 빌드 스크립트(work/build/)만 올린다.
+# 위키 JSON 원본・한글 패치 번역표(work/input/)는 저작권 때문에 올리지 않는다.
+/work/input/
+__pycache__/
+*.pyc

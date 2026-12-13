@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' data: file:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<title>식사 | 몬스터헌터G (Wii) DB</title>
+<link rel="stylesheet" href="assets/guide.css">
+<link rel="stylesheet" href="assets/icons.css">
+<script src="assets/theme.js"></script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">몬스터헌터G (Wii) DB</a><nav><a href="index.html">홈</a><a href="weapons.html">무기</a><a href="armor.html">방어구</a><a href="armor-skills.html">스킬</a><a href="items.html">아이템</a><a href="bestiary.html">몬스터</a><a href="quests.html">퀘스트</a><a href="maps.html">지역</a><a href="meals.html" class="on">식사</a></nav></div></header>
+<main class="wrap">
+<h1>식사</h1>
+<p class="sub">집회소 숙소(방 등급)에 따라 주방 아이루가 쓰는 식재료가 달라집니다. 식재료는 <b>종류</b>로 나뉘고, 두 종류를 고르면 아래 조합표대로 효과가 붙습니다. 방 이름 옆은 숙소를 빌릴 수 있는 HR.</p>
+<div class="tools"><input id="q" type="search" placeholder="검색 (이름・소재・스킬…)" autocomplete="off"><span id="qn"></span></div>
+<div class="gtabs seas" data-g="room"><button type="button" data-t="0" class="on"><i class="ico gray-icon ticket-icon"></i>폰</button><button type="button" data-t="1"><i class="ico cyan-icon ticket-icon"></i>룩 <span class="cnt">HR5</span></button><button type="button" data-t="2"><i class="ico orange-icon ticket-icon"></i>비숍 <span class="cnt">HR13</span></button><button type="button" data-t="3"><i class="ico yellow-icon ticket-icon"></i>퀸 <span class="cnt">HR21</span></button><button type="button" data-t="4"><i class="ico red-icon ticket-icon"></i>킹 <span class="cnt">HR27</span></button></div>
+<section class="grp gpanel" data-g="room" data-t="0"><h2><i class="ico gray-icon ticket-icon big"></i>폰 <span class="ja">ポーン</span> <span class="meta">처음부터</span></h2>
+<h3>식재료</h3><div class="tw"><table class="ft meals"><thead><tr><th>종류</th><th>식재료</th></tr></thead><tbody>
+<tr><td><b>고기</b></td><td><span class="ing">자투리고기 <span class="ja">くず肉</span></span><span class="plus">·</span><span class="ing">포포 고기 <span class="ja">ポポ肉</span></span></td></tr>
+<tr><td><b>채소</b></td><td><span class="ing">도테호박 <span class="ja">ドテカボチャ</span></span><span class="plus">·</span><span class="ing">앙콘 <span class="ja">アンコーン</span></span><span class="plus">·</span><span class="ing">쌍둥이버섯 <span class="ja">ふたごキノコ</span></span></td></tr>
+<tr><td><b>해산물</b></td><td><span class="ing">가리비 칩 <span class="ja">ホタテチップ</span></span><span class="plus">·</span><span class="ing">내장 <span class="ja">ハラワタ</span></span><span class="plus">·</span><span class="ing">올챙이생선 <span class="ja">オンプウオ</span></span></td></tr>
+<tr><td><b>곡류</b></td><td><span class="ing">단단한빵 <span class="ja">頑固パン</span></span><span class="plus">·</span><span class="ing">믹스빈스 <span class="ja">ミックスビーンズ</span></span><span class="plus">·</span><span class="ing">실두부 <span class="ja">糸豆腐</span></span></td></tr>
+<tr><td><b>조미료</b></td><td><span class="ing">오일 레이즌 <span class="ja">オイルレーズン</span></span></td></tr>
+<tr><td><b>유제품</b></td><td><span class="ing">드라이마가린 <span class="ja">ドライマーガリン</span></span><span class="plus">·</span><span class="ing">분말 치즈 <span class="ja">粉吹きチーズ</span></span></td></tr>
+<tr><td><b>주류</b></td><td><span class="ing">호피주 <span class="ja">ホピ酒</span></span></td></tr>
+</tbody></table></div>
+<h3>조합 효과</h3><div class="tw"><table class="ft meals"><thead><tr><th>식재료 종류</th><th>효과</th></tr></thead><tbody>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span></td><td><span class="fx pos">체력+10</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span></td><td><span class="fx pos">스태미나+25</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span></td><td><span class="fx pos">체력+10</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="fx pos">스태미나+25</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx pos">공격력+3</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span></td><td><span class="fx pos">스태미나+25</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx pos">체력+20</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="fx pos">체력+10</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx pos">방어력+5</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="fx pos">체력+10</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="fx pos">체력+10</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="fx neg">체력-10</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span></td><td><span class="fx neg">체력-10</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx neg">체력-10</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="fx neg">스태미나-25</span></td></tr>
+<tr><td><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="fx neg">스태미나-25</span></td></tr>
+</tbody></table></div>
+</section>
+<section class="grp gpanel off" data-g="room" data-t="1"><h2><i class="ico cyan-icon ticket-icon big"></i>룩 <span class="ja">ルーク</span> <span class="meta">HR 5 이상</span></h2>
+<h3>식재료</h3><div class="tw"><table class="ft meals"><thead><tr><th>종류</th><th>식재료</th></tr></thead><tbody>
+<tr><td><b>고기</b></td><td><span class="ing">주사위 고기 <span class="ja">サイコロミート</span></span><span class="plus">·</span><span class="ing">칠미소시지 <span class="ja">七味ソーセージ</span></span></td></tr>
+<tr><td><b>채소</b></td><td><span class="ing">얼룩파 <span class="ja">まだらネギ</span></span><span class="plus">·</span><span class="ing">앙콘 <span class="ja">アンコーン</span></span><span class="plus">·</span><span class="ing">영 포테이토 <span class="ja">ヤングポテト</span></span><span class="plus">·</span><span class="ing">마일드 허브 <span class="ja">マイルドハーブ</span></span></td></tr>
+<tr><td><b>해산물</b></td><td><span class="ing">민물장어 <span class="ja">スネークサーモン</span></span><span class="plus">·</span><span class="ing">방어 머리 <span class="ja">ブリカブト</span></span></td></tr>
+<tr><td><b>곡류</b></td><td><span class="ing">단단한빵 <span class="ja">頑固パン</span></span><span class="plus">·</span><span class="ing">단쌀벌레 <span class="ja">甘米虫</span></span></td></tr>
+<tr><td><b>조미료</b></td><td><span class="ing">과일잼 <span class="ja">フルーツジャム</span></span><span class="plus">·</span><span class="ing">올리브 페이스트 <span class="ja">オリーブペースト</span></span></td></tr>
+<tr><td><b>유제품</b></td><td><span class="ing">드라이마가린 <span class="ja">ドライマーガリン</span></span><span class="plus">·</span><span class="ing">숙성 치즈 <span class="ja">熟成チーズ</span></span></td></tr>
+<tr><td><b>주류</b></td><td><span class="ing">발포우유 <span class="ja">発泡ミルク</span></span></td></tr>
+</tbody></table></div>
+<h3>조합 효과</h3><div class="tw"><table class="ft meals"><thead><tr><th>식재료 종류</th><th>효과</th></tr></thead><tbody>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span></td><td><span class="fx pos">체력+20</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span></td><td><span class="fx pos">체력+10</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span></td><td><span class="fx pos">공격력+3</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="fx pos">체력+20</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx pos">방어력+5</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span></td><td><span class="fx pos">스태미나+25</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="fx pos">스태미나+25</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="fx pos">체력+10</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx pos">방어력+10</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="fx pos">체력+10</span> <span class="fx pos">스태미나+25</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx pos">체력+10</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx neg">체력-10</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx neg">스태미나-25</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx neg">체력-10</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx neg">스태미나-25</span></td></tr>
+<tr><td><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx neg">체력-10</span></td></tr>
+<tr><td><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="fx neg">체력-10</span></td></tr>
+</tbody></table></div>
+</section>
+<section class="grp gpanel off" data-g="room" data-t="2"><h2><i class="ico orange-icon ticket-icon big"></i>비숍 <span class="ja">ビショップ</span> <span class="meta">HR 13 이상</span></h2>
+<h3>식재료</h3><div class="tw"><table class="ft meals"><thead><tr><th>종류</th><th>식재료</th></tr></thead><tbody>
+<tr><td><b>고기</b></td><td><span class="ing">정글립 <span class="ja">ジャングルリブ</span></span><span class="plus">·</span><span class="ing">미트왜건 <span class="ja">ミートワゴン</span></span><span class="plus">·</span><span class="ing">와일드 완탕 <span class="ja">ワイルドワンタン</span></span></td></tr>
+<tr><td><b>채소</b></td><td><span class="ing">곤봉파 <span class="ja">根棒ネギ</span></span><span class="plus">·</span><span class="ing">서국 파슬리 <span class="ja">西国パセリ</span></span><span class="plus">·</span><span class="ing">스위트 마르셰 <span class="ja">スイートマルシェ</span></span></td></tr>
+<tr><td><b>해산물</b></td><td><span class="ing">민물장어 <span class="ja">スネークサーモン</span></span><span class="plus">·</span><span class="ing">투구게 <span class="ja">兜ガニ</span></span><span class="plus">·</span><span class="ing">문어 페스타 <span class="ja">タコフェスタ</span></span></td></tr>
+<tr><td><b>곡류</b></td><td><span class="ing">단쌀벌레 <span class="ja">甘米虫</span></span><span class="plus">·</span><span class="ing">워밀보리 <span class="ja">ウォーミル麦</span></span></td></tr>
+<tr><td><b>조미료</b></td><td><span class="ing">과일잼 <span class="ja">フルーツジャム</span></span></td></tr>
+<tr><td><b>유제품</b></td><td><span class="ing">맹우버터 <span class="ja">猛牛バター</span></span><span class="plus">·</span><span class="ing">칠리 치즈 <span class="ja">チリチーズ</span></span></td></tr>
+<tr><td><b>주류</b></td><td><span class="ing">스파이스 팝스 <span class="ja">スパイスポップス</span></span></td></tr>
+</tbody></table></div>
+<h3>조합 효과</h3><div class="tw"><table class="ft meals"><thead><tr><th>식재료 종류</th><th>효과</th></tr></thead><tbody>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span></td><td><span class="fx pos">체력+20</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span></td><td><span class="fx pos">공격력+3</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span></td><td><span class="fx pos">스태미나+25</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx pos">공격력+5</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span></td><td><span class="fx pos">체력+10</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span></td><td><span class="fx pos">스태미나+25</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="fx pos">체력+10</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="fx pos">방어력+5</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span></td><td><span class="fx pos">스태미나+25</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="fx pos">스태미나+25</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="fx pos">체력+30</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx pos">체력+10</span> <span class="fx pos">공격력+3</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx pos">방어력+10</span></td></tr>
+<tr><td><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx pos">스태미나+25</span> <span class="fx pos">방어력+5</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx neg">스태미나-25</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx neg">체력-20</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx neg">스태미나-25</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx neg">체력-20</span></td></tr>
+<tr><td><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="fx neg">스태미나-25</span></td></tr>
+</tbody></table></div>
+</section>
+<section class="grp gpanel off" data-g="room" data-t="3"><h2><i class="ico yellow-icon ticket-icon big"></i>퀸 <span class="ja">クイーン</span> <span class="meta">HR 21 이상</span></h2>
+<h3>식재료</h3><div class="tw"><table class="ft meals"><thead><tr><th>종류</th><th>식재료</th></tr></thead><tbody>
+<tr><td><b>고기</b></td><td><span class="ing">화이트레버 <span class="ja">ホワイトレバー</span></span><span class="plus">·</span><span class="ing">머튼 그레이트 <span class="ja">マトングレート</span></span><span class="plus">·</span><span class="ing">용 다리 <span class="ja">龍足</span></span><span class="plus">·</span><span class="ing">와일드 완탕 <span class="ja">ワイルドワンタン</span></span></td></tr>
+<tr><td><b>채소</b></td><td><span class="ing">만능파인 <span class="ja">万能パイン</span></span><span class="plus">·</span><span class="ing">포환 양상추 <span class="ja">砲丸レタス</span></span><span class="plus">·</span><span class="ing">희귀한양파 <span class="ja">レアオニオン</span></span></td></tr>
+<tr><td><b>해산물</b></td><td><span class="ing">거북 등딱지 <span class="ja">亀の甲羅</span></span><span class="plus">·</span><span class="ing">대왕오징어 <span class="ja">大王イカ</span></span><span class="plus">·</span><span class="ing">여왕새우 <span class="ja">女王エビ</span></span></td></tr>
+<tr><td><b>곡류</b></td><td><span class="ing">마스터베이글 <span class="ja">マスターベーグル</span></span></td></tr>
+<tr><td><b>조미료</b></td><td><span class="ing">파워라드 <span class="ja">パワーラード</span></span><span class="plus">·</span><span class="ing">해산물잼 <span class="ja">シーフードジャム</span></span></td></tr>
+<tr><td><b>유제품</b></td><td><span class="ing">서로인에그 <span class="ja">サーロインエッグ</span></span></td></tr>
+<tr><td><b>주류</b></td><td><span class="ing">파니즈주 <span class="ja">パニーズ酒</span></span></td></tr>
+</tbody></table></div>
+<h3>조합 효과</h3><div class="tw"><table class="ft meals"><thead><tr><th>식재료 종류</th><th>효과</th></tr></thead><tbody>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span></td><td><span class="fx pos">체력+30</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span></td><td><span class="fx pos">공격력+3</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span></td><td><span class="fx pos">체력+10</span> <span class="fx pos">방어력+5</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx pos">공격력+3</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="fx pos">체력+40</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span></td><td><span class="fx pos">체력+10</span> <span class="fx pos">스태미나+25</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span></td><td><span class="fx pos">체력+10</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="fx pos">스태미나+50</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx pos">체력+40</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span></td><td><span class="fx pos">스태미나+50</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="fx pos">스태미나+25</span> <span class="fx pos">방어력+5</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx pos">방어력+5</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx pos">스태미나+50</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="fx pos">공격력+3</span> <span class="fx pos">방어력+5</span></td></tr>
+<tr><td><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx pos">공격력+3</span></td></tr>
+<tr><td><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx pos">체력+20</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx neg">체력-40</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx neg">스태미나-25</span></td></tr>
+<tr><td><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx neg">스태미나-50</span></td></tr>
+</tbody></table></div>
+</section>
+<section class="grp gpanel off" data-g="room" data-t="4"><h2><i class="ico red-icon ticket-icon big"></i>킹 <span class="ja">キング</span> <span class="meta">HR 27 이상</span></h2>
+<h3>식재료</h3><div class="tw"><table class="ft meals"><thead><tr><th>종류</th><th>식재료</th></tr></thead><tbody>
+<tr><td><b>고기</b></td><td><span class="ing">드래곤 테일 <span class="ja">ドラゴンテール</span></span><span class="plus">·</span><span class="ing">기간트 미트 <span class="ja">ギガントミート</span></span><span class="plus">·</span><span class="ing">용 머리 <span class="ja">龍頭</span></span><span class="plus">·</span><span class="ing">킹 터키 <span class="ja">キングターキー</span></span></td></tr>
+<tr><td><b>채소</b></td><td><span class="ing">킹 트러플 <span class="ja">キングトリュフ</span></span><span class="plus">·</span><span class="ing">희귀한양파 <span class="ja">レアオニオン</span></span><span class="plus">·</span><span class="ing">하얀반점토마토 <span class="ja">シモフリトマト</span></span></td></tr>
+<tr><td><b>해산물</b></td><td><span class="ing">여왕새우 <span class="ja">女王エビ</span></span><span class="plus">·</span><span class="ing">포아그・<wbr>랜드 <span class="ja">フォアグ・ランド</span></span><span class="plus">·</span><span class="ing">핑크 캐비아 <span class="ja">ピンクキャビア</span></span></td></tr>
+<tr><td><b>곡류</b></td><td><span class="ing">황금쌀 <span class="ja">黄金米</span></span><span class="plus">·</span><span class="ing">펄 너트 <span class="ja">パールナッツ</span></span></td></tr>
+<tr><td><b>조미료</b></td><td><span class="ing">장수잼 <span class="ja">長寿ジャム</span></span></td></tr>
+<tr><td><b>유제품</b></td><td><span class="ing">로열치즈 <span class="ja">ロイヤルチーズ</span></span></td></tr>
+<tr><td><b>주류</b></td><td><span class="ing">브레스 와인 <span class="ja">ブレスワイン</span></span></td></tr>
+</tbody></table></div>
+<h3>조합 효과</h3><div class="tw"><table class="ft meals"><thead><tr><th>식재료 종류</th><th>효과</th></tr></thead><tbody>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span></td><td><span class="fx pos">체력+30</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span></td><td><span class="fx pos">공격력+3</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span></td><td><span class="fx pos">체력+30</span> <span class="fx pos">스태미나+25</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="fx pos">공격력+5</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx pos">스태미나+50</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="fx pos">스태미나+25</span> <span class="fx pos">방어력+5</span></td></tr>
+<tr><td><span class="ing"><i class="ico orange-icon meat-icon"></i>고기</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx pos">체력+50</span> <span class="fx pos">공격력+5</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span></td><td><span class="fx pos">스태미나+25</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span></td><td><span class="fx pos">방어력+10</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="fx pos">스태미나+25</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span></td><td><span class="fx pos">체력+10</span> <span class="fx pos">스태미나+25</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="fx pos">스태미나+50</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx pos">스태미나+50</span> <span class="fx pos">방어력+5</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx pos">스태미나+50</span> <span class="fx pos">방어력+10</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span></td><td><span class="fx pos">방어력+5</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="fx pos">체력+50</span> <span class="fx pos">스태미나+25</span></td></tr>
+<tr><td><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx pos">체력+50</span> <span class="fx pos">스태미나+50</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico green-icon seed-icon"></i>채소</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico red-icon fish-icon"></i>해산물</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span><span class="plus">+</span><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="meta">효과 없음</span></td></tr>
+<tr><td><span class="ing"><i class="ico yellow-icon herb-icon"></i>곡류</span><span class="plus">+</span><span class="ing"><i class="ico blue-icon barrel-icon"></i>주류</span></td><td><span class="fx neg">체력-50</span></td></tr>
+<tr><td><span class="ing"><i class="ico purple-icon powder-icon"></i>조미료</span><span class="plus">+</span><span class="ing"><i class="ico white-icon jar-icon"></i>유제품</span></td><td><span class="fx neg">스태미나-50</span></td></tr>
+</tbody></table></div>
+</section>
+
+<footer>자료: <a href="https://wiki.mholdschool.com/mhg/">Monster Hunter Oldschool MHG Wiki</a> (mmPotato 「モンスターハンターＧ解析」 등)<br>용어는 Wii 「몬스터헌터G」 한글 패치 표기를 따랐습니다. 아이콘은 같은 위키의 것입니다.<br>
+글꼴: <a href="fonts/LICENSE_SpoqaHanSansNeo.txt">Spoqa Han Sans Neo</a>, 영문 <a href="fonts/LICENSE_WantedSans.txt">Wanted Sans</a>, 일본어 <a href="fonts/LICENSE_MPLUSRounded1c.txt">M PLUS Rounded 1c</a> (SIL Open Font License 1.1). 게임 이름・용어의 권리는 CAPCOM 에 있습니다. 비영리 팬 공략입니다.</footer>
+</main>
+<script src="assets/guide.js"></script>
+</body></html>
