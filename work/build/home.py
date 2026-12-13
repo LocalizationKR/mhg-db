@@ -10,6 +10,7 @@ CARDS = [
     ("quests.html", Ico("white", "book"), "퀘스트", "마을・집회소・훈련소・이벤트 퀘스트의 목표와 보수"),
     ("maps.html", Ico("yellow", "map"), "지역 채집", "지도 아이콘을 눌러 등급별 채집 아이템 확인, 아이템 검색"),
     ("meals.html", Ico("orange", "meat"), "식사", "숙소 등급별 식재료와 조합 효과"),
+    ("simulator.html", Ico("cyan", "gem"), "장비 시뮬레이터", "원하는 스킬을 고르면 모두 발동하는 방어구 조합을 찾아 줌"),
 ]
 
 STYLE = """<style>

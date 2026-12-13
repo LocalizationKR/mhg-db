@@ -97,7 +97,7 @@ def write(name, text):
 # ---------- 틀 ----------
 NAV = [("index.html", "홈"), ("weapons.html", "무기"), ("armor.html", "방어구"), ("armor-skills.html", "스킬"),
        ("items.html", "아이템"), ("bestiary.html", "몬스터"), ("quests.html", "퀘스트"), ("maps.html", "지역"),
-       ("meals.html", "식사")]
+       ("meals.html", "식사"), ("simulator.html", "장비 시뮬")]
 FAV = '<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png">'
 CSP = "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self' file:; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' data: file:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'\">"
 
@@ -190,3 +190,12 @@ def HR(rank):
     try: n = int(rank)
     except (TypeError, ValueError): return ""
     return f"HR {n} 이상" if n > 0 else ""
+
+def EffD(d):
+    """스킬 단계 효과 「(1 min, 30 sec)」 같은 짧은 영어 → 한국어 (글자만, 이스케이프 전)"""
+    if not d: return ""
+    d = html.unescape(re.sub(r"<sup>1</sup>/<sub>3</sub> chance \+25 from recovery items", "회복 아이템 사용 시 1/3 확률로 +25 추가", d))
+    d = re.sub(r"<[^>]+>", "", d)
+    d = re.sub(r"(\d+) min", r"\1분", d); d = re.sub(r"([\d.]+) sec", r"\1초", d)
+    d = d.replace("× faster", "배 빠름").replace("× slower", "배 느림")
+    return d

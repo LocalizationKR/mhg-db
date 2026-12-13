@@ -3,13 +3,14 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import common as C
-import weapons, armor, items, bestiary, quests, maps, meals, home
+import weapons, armor, sim, items, bestiary, quests, maps, meals, home
 
 def main():
     C.init_dict(); C.build_links(); quests.init_links()
     weapons.build()
     alink, allp, sets = armor.build()
     armor.skills(alink, allp)
+    sim.build(allp)
     items.build()
     bestiary.build()
     quests.build()

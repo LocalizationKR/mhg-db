@@ -1,0 +1,37 @@
+<style>
+.sim-box { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin:10px 0; }
+.sim-box h2 { font-size:16px; margin:2px 0 8px; color:var(--acc); }
+.sim-row { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin:6px 0; }
+.sim-row label { display:inline-flex; align-items:center; gap:4px; cursor:pointer; }
+.sim-row .lab { color:var(--sub); min-width:64px; }
+.sim-row select, #skq { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:4px 8px; }
+#skq { width:100%; max-width:420px; }
+#sklist { margin:8px 0 2px; max-height:320px; overflow:auto; } .skgrp { margin:4px 0 8px; } .skh { font-weight:700; color:var(--acc); margin:2px 0 4px; } .skh .cnt, #skcat .cnt { font-size:11px; color:var(--sub); font-weight:400; } #skcat button.on .cnt { color:var(--card); } .skbtns { display:flex; flex-wrap:wrap; gap:6px; } #sklist button.picked { border-color:var(--acc); color:var(--acc); font-weight:700; }
+#sklist button, .chip { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:2px 10px; cursor:pointer; }
+#sklist button:hover { border-color:var(--acc); color:var(--acc); }
+#sklist .tr { color:var(--sub); font-size:11px; }
+#chips { display:flex; flex-wrap:wrap; gap:6px; min-height:28px; }
+.chip { background:var(--acc); border-color:var(--acc); color:var(--card); font-weight:700; cursor:pointer; } .chip:hover { background:var(--neg); border-color:var(--neg); }
+.chip .x { margin-left:6px; opacity:.8; }
+.chip .tr { font-weight:400; opacity:.85; font-size:11px; }
+.resetrow { display:flex; justify-content:flex-end; margin-top:6px; } .resetbtn { font:inherit; font-weight:700; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:4px 14px; cursor:pointer; } .resetbtn:hover { border-color:var(--neg); color:var(--neg); }
+#go { font:inherit; font-weight:700; font-size:15px; padding:8px 22px; border-radius:8px; border:0; background:var(--acc); color:var(--card); cursor:pointer; }
+#go:disabled { opacity:.5; cursor:default; }
+#stat { color:var(--sub); margin-left:10px; }
+.sol { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin:10px 0; }
+.sol .hd { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:center; margin-bottom:6px; }
+.sol .no { font-weight:700; color:var(--acc); }
+.sol table { width:100%; border-collapse:collapse; }
+.sol td { border-top:1px solid var(--line); padding:4px 6px; vertical-align:top; }
+.sol td.pt { color:var(--sub); white-space:nowrap; width:44px; }
+.sol td.sl { white-space:nowrap; width:52px; color:var(--sub); }
+.sol .dc { color:var(--sub); }
+.sol .acts { display:flex; flex-wrap:wrap; gap:4px 6px; margin-top:6px; }
+.sol .act { border-radius:10px; padding:0 8px; font-size:12px; background:var(--head); }
+.sol .act.tg { background:var(--acc); color:var(--card); font-weight:700; }
+.sol .act.neg { background:var(--neg); color:#fff; }
+.sol .skd { margin-top:6px; } .sol .skd summary { cursor:pointer; color:var(--acc); font-size:12px; } .sol .skd ul { margin:6px 0 2px; padding-left:18px; } .sol .skd li { margin:4px 0; line-height:1.6; } .sol .skd li.tg b { color:var(--acc); } .sol .skd li.neg b { color:var(--neg); } .sol .skd .eff { font-weight:700; } .sol .skd .desc { color:var(--sub); }
+.sol .ja { display:inline; margin:0 0 0 4px; font-size:11px; color:var(--sub); } .sol td .ja { display:block; margin:0; } .sol .dc .ja { display:inline; }
+#more { font:inherit; padding:6px 16px; border-radius:6px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+.alpha { display:inline-block; font-size:12px; background:var(--neg); color:#fff; border-radius:8px; padding:0 8px; margin-left:6px; vertical-align:middle; }
+</style>

@@ -5,7 +5,8 @@ from common import *
 PARTS = ["helm", "torso", "arms", "waist", "legs"]
 PART_KO = ["머리", "몸통", "팔", "허리", "다리"]
 RES = ["fire", "water", "thunder", "dragon"]   # MHG 내성: 화・수・뇌・용 (빙 없음)
-TORSO_UP = {"胴系統倍加": 1, "胴系統＋１": 1, "胴系統＋２": 2}
+TORSO_UP = {"胴系統倍加": 1}
+TORSO_PLUS = {"胴系統＋１": 1, "胴系統＋２": 2}
 CLS_NAME, CLS_FILE, CLS_ICON = ["검사", "거너"], ["b", "g"], ["great-sword", "light-bowgun"]
 
 class Piece:
@@ -112,7 +113,7 @@ def pt(v):
     except ValueError: return 0
 
 def set_summary(st, tree):
-    d = 0; res = [0, 0, 0, 0]; pts = {}; order = []; tu = 0
+    d = 0; res = [0, 0, 0, 0]; pts = {}; order = []; tu = 0; tp = 0
     torso = next((p for p in st if p.part == 1), None)
     for p in st:
         d += int(p.a.get("def") or 0)
@@ -120,17 +121,18 @@ def set_summary(st, tree):
         for x in p.a.get("skills", []):
             j = S(x, "j")
             if j in TORSO_UP: tu += TORSO_UP[j]; continue
+            if j in TORSO_PLUS: tp += TORSO_PLUS[j]; continue
             if j not in pts: pts[j] = 0; order.append(j)
             pts[j] += pt(S(x, "q"))
-    if tu and torso:
+    if (tu or tp) and torso:
         for x in torso.a.get("skills", []):
             j = S(x, "j")
-            if j in TORSO_UP: continue
+            if j in TORSO_UP or j in TORSO_PLUS: continue
             if j not in pts: pts[j] = 0; order.append(j)
-            pts[j] += pt(S(x, "q")) * tu
+            pts[j] += pt(S(x, "q")) * tu + tp
     s = f'<div class="setsum"><div class="sumrow"><span class="lbl">세트 합계</span> 방어력 <b>{d}</b>　내성 ' + res_spans(res) + "</div>"
     s += '<div class="sumrow"><span class="lbl">스킬 포인트</span> ' + "　".join(T(j) + f' <b class="{"neg" if pts[j] < 0 else "pos"}">' + ("+" if pts[j] > 0 else "") + f"{pts[j]}</b>" for j in order)
-    s += (f' <span class="tag">동계통배가 {tu}배 반영</span>' if tu else "") + "</div>"
+    s += (f' <span class="tag">동계통배가 {tu}부위 반영</span>' if tu else "") + (f' <span class="tag">동계통+{tp} 반영</span>' if tp else "") + "</div>"
     act = []
     for j in order:
         t = tree.get(j)
@@ -142,7 +144,7 @@ def set_summary(st, tree):
             if sp > 0 and v >= sp and sp > bp: best, bp = sd, sp
             if sp < 0 and v <= sp and sp < bp: best, bp = sd, sp
         if not best: continue
-        eff = S(best, "d")
+        eff = EffD(S(best, "d"))
         act.append(f'<li class="{"neg" if bp < 0 else "pos"}"><b>{T(S(best,"j"))}</b> <span class="meta">({T(j)} {"+" if v > 0 else ""}{v})</span>' + (f' <span class="eff">{H(eff)}</span>' if eff else "") + "</li>")
     s += ('<ul class="actsk">' + "".join(act) + "</ul>") if act else '<div class="sumrow note">세트만으로 발동하는 스킬은 없습니다.</div>'
     return s + "</div>"
@@ -163,6 +165,8 @@ def tabs(cls, cur, rars_by):
     for r in rars_by[cls]:
         s += f'<a class="tab' + (" on" if r == cur else "") + f'" href="armor-{CLS_FILE[cls]}-r{r}.html">{Ico(RC(r), "torso")}레어 {r}</a>'
     return s + "</div>\n"
+
+LINKC = ({}, {})
 
 def build():
     data = load("armor")
@@ -195,11 +199,11 @@ def build():
                 s += f'<section class="grp card set" id="set-{i+1}"><h2>{Ico(RC(st[0].a.get("rarity")), "torso", " big")}{H(set_name(st))} <span class="meta">{meta}</span></h2>\n'
                 s += hdr() + "".join(armor_row(p) for p in st) + TEND
                 s += set_summary(st, tree) + "</section>\n"
-                for p in st: link.setdefault(p.id, f"armor-{CLS_FILE[c]}-r{r}.html#{p.id}")
+                for p in st: link.setdefault(p.id, f"armor-{CLS_FILE[c]}-r{r}.html#{p.id}"); LINKC[c].setdefault(p.id, f"armor-{CLS_FILE[c]}-r{r}.html#{p.id}")
             if single:
                 s += '<section class="grp card set" id="single"><h2>단품 <span class="meta">세트로 묶이지 않은 부위</span></h2>\n' + hdr()
                 s += "".join(armor_row(st[0]) for st in single) + TEND + "</section>\n"
-                for st in single: link.setdefault(st[0].id, f"armor-{CLS_FILE[c]}-r{r}.html#{st[0].id}")
+                for st in single: link.setdefault(st[0].id, f"armor-{CLS_FILE[c]}-r{r}.html#{st[0].id}"); LINKC[c].setdefault(st[0].id, f"armor-{CLS_FILE[c]}-r{r}.html#{st[0].id}")
             write(f"armor-{CLS_FILE[c]}-r{r}.html", s + foot())
     # 목차
     s = head("armor.html", "방어구", "먼저 <b>검사 / 거너</b>를 고르고, 다음에 <b>레어도</b>를 고르세요. 같은 소재 세트로 묶어 보여 주고, 세트마다 모두 착용했을 때 발동하는 스킬을 적었습니다. 검색창에 이름・스킬을 넣으면 전체에서 찾아 이동합니다.", True)
@@ -250,7 +254,7 @@ def skills(armor_link, allp):
             # 상세
             d = f'<div class="wd-head">{Ico(col, "gem", " big")}<div><b class="wd-name">{T(S(t,"japanese"))}</b><div class="wd-ja">{H(S(t,"japanese"))}</div><div class="meta">{n}</div></div></div>'
             d += '<table class="sk-st wd-stats"><tr><th>포인트</th><th>발동 스킬</th><th>효과</th></tr>' + "".join(
-                f'<tr class="{"neg" if pt(x.get("points")) < 0 else "pos"}"><td class="num">{H(S(x,"points"))}</td><td><b>{T(S(x,"j"),"skill-stage")}</b></td><td>{H(S(x,"d"))}</td></tr>' for x in t.get("stages", [])) + "</table>"
+                f'<tr class="{"neg" if pt(x.get("points")) < 0 else "pos"}"><td class="num">{H(S(x,"points"))}</td><td><b>{T(S(x,"j"),"skill-stage")}</b></td><td>{H(EffD(S(x,"d")))}</td></tr>' for x in t.get("stages", [])) + "</table>"
             if S(t, "desc"): d += f'<p class="sk-desc">{P(S(t,"desc"))}</p>'
             hs = sorted(holders.get(S(t, "japanese"), []), key=lambda x: -x[0])
             pos = [h for h in hs if h[0] > 0][:30]
