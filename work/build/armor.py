@@ -206,7 +206,7 @@ def build():
                 for st in single: link.setdefault(st[0].id, f"armor-{CLS_FILE[c]}-r{r}.html#{st[0].id}"); LINKC[c].setdefault(st[0].id, f"armor-{CLS_FILE[c]}-r{r}.html#{st[0].id}")
             write(f"armor-{CLS_FILE[c]}-r{r}.html", s + foot())
     # 목차
-    s = head("armor.html", "방어구", "먼저 <b>검사 / 거너</b>를 고르고, 다음에 <b>레어도</b>를 고르세요. 같은 소재 세트로 묶어 보여 주고, 세트마다 모두 착용했을 때 발동하는 스킬을 적었습니다. 검색창에 이름・스킬을 넣으면 전체에서 찾아 이동합니다.", True)
+    s = head("armor.html", "방어구 목록", "먼저 검사 / 거너를 선택한 다음 레어도를 선택하세요. 동일한 소재 세트로 방어구를 묶어 보여 주며, 세트 전체를 착용했을 때 발동하는 스킬도 함께 표시합니다. 검색창에 방어구 이름이나 스킬을 입력하면 전체 목록에서 검색 결과로 바로 이동합니다.", True)
     s += '<div class="partgrid cls">'
     for c in range(2):
         s += f'<div class="card part"><h2>{Ico("white", CLS_ICON[c], " big")}{CLS_NAME[c]}</h2><div class="vtabs">'
@@ -239,7 +239,7 @@ def skills(armor_link, allp):
     holders = {}
     for p in allp:
         for x in p.a.get("skills", []): holders.setdefault(S(x, "j"), []).append((pt(S(x, "q")), p))
-    s = head("armor-skills.html", "스킬", "방어구의 스킬 포인트 합계가 +10 이상(또는 -10 이하)이면 스킬이 발동합니다. <b>스킬을 누르면</b> 단계별 효과와 그 스킬 포인트가 높은 방어구가 나옵니다.")
+    s = head("armor-skills.html", "스킬 목록", "방어구의 스킬 포인트 합계가 +10 이상 또는 -10 이하가 되면 해당 스킬이 발동합니다. 스킬을 클릭하면 단계별 발동 효과와 해당 스킬의 포인트가 높은 방어구를 확인할 수 있습니다.")
     s += SearchBox("스킬 찾기 (예: 귀마개, 공격)")
     cats = {0: [], 1: [], 2: []}
     for i, t in enumerate(data): cats[sk_cat(S(t, "id"))].append((i, t))

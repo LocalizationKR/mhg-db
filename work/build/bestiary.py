@@ -110,7 +110,7 @@ def build():
                 b += Tr(TJ(S(t, "japanese"), where="attack"), Num(S(t, "attack")), Num(S(t, "impact")), Num(S(t, "knockout")), AttrChip(S(t, "attribute")) if S(t, "attribute") else "-")
             b += TEND
         pops.append(Js(mid) + ":" + Js(b))
-    s = head("bestiary.html", "몬스터", "종족별 탭에서 몬스터를 고르고 <b>그림을 누르면</b> 생태・약점・육질・상태이상・갈무리・레벨별 체력・공격이 나옵니다. 생태 설명은 한글 패치 「몬스터 생태」 문장, 육질은 숫자가 클수록 잘 들어갑니다. <span class=\"tag\">G</span>는 G급에서 추가된 몬스터.")
+    s = head("bestiary.html", "몬스터 도감", "종족별 탭에서 몬스터를 선택하세요. 몬스터 그림을 클릭하면 생태・약점・육질・상태이상・갈무리・레벨별 체력・공격 정보를 확인할 수 있습니다. 생태 설명은 한글 패치의 「몬스터 생태」 문장을 사용했습니다. 육질 수치는 높을수록 공격이 잘 들어간다는 의미입니다. G 표시는 G급에서 추가된 몬스터를 뜻합니다.")
     s += SearchBox("몬스터 이름 찾기") + '<div class="vtabs wtabs">'
     for i, n in enumerate(names): s += TabBtn("data-c", i, f'{n} <span class="cnt">{len(tiles[i])}</span>')
     s += "</div>\n"

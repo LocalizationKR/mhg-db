@@ -49,7 +49,7 @@ def build():
                 mp[pid] = pt_js(nm, S(sp, "spotIcon"), Tk(z, "map"), 0, lname, sp)
             body += "</div></div>"
         body += "</div></div></div>\n</section>\n"
-    s = head("maps.html", "지역 채집", "지도 위 <b>아이콘을 누르면</b> 그 채집 포인트에서 나오는 아이템과 확률이 나옵니다. 등급(하위・상위・G급・훈련)과 포인트 종류를 고르고, 아이템 이름을 넣으면 그 아이템이 나오는 포인트만 빛납니다.")
+    s = head("maps.html", "채집 지도", "지도에 표시된 아이콘을 클릭하면 해당 채집 포인트에서 획득할 수 있는 아이템과 채집 확률을 확인할 수 있습니다. 등급(하위・상위・G급・훈련)과 포인트 종류를 선택한 뒤 아이템 이름을 입력하면, 해당 아이템을 채집할 수 있는 포인트만 강조 표시됩니다.")
     s += '<div class="mregion">' + "".join(f'<button type="button" class="rg' + (" on" if i == 0 else "") + f'" data-loc="{g}"><span class="emo" style="font-size:26px;line-height:1.2">{e}</span><span>{H(n)}</span><i class="hitn"></i></button>' for i, (g, n, e) in enumerate(regions)) + "</div>\n"
     s += '<div class="mfilter"><div class="mrow"><span class="mlab">등급</span>' + "".join(f'<button type="button" class="mchip rk' + (" on" if i == 0 else "") + f'" data-r="{i}">{n}</button>' for i, (_, n) in enumerate(RANKS)) + "</div>"
     s += '<div class="mrow"><span class="mlab">종류</span><button type="button" class="mchip all" data-all="1">모두 켜기</button><button type="button" class="mchip all" data-all="0">모두 끄기</button></div>'

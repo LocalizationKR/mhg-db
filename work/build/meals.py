@@ -20,7 +20,7 @@ def rank_of(res_ja):
 
 def build():
     data = load("meals")
-    s = head("meals.html", "식사", "집회소 숙소(방 등급)에 따라 주방 아이루가 쓰는 식재료가 달라집니다. 식재료는 <b>종류</b>로 나뉘고, 두 종류를 고르면 아래 조합표대로 효과가 붙습니다. 방 이름 옆은 그 숙소를 빌릴 수 있는 HR.", True)
+    s = head("meals.html", "식재료 조합", "집회소 숙소의 등급(방 등급)에 따라 주방 아이루가 사용하는 식재료가 달라집니다. 식재료는 종류별로 구분되어 있으며, 두 종류를 선택하면 아래 조합표에 따라 식사 효과가 결정됩니다. 숙소 이름 옆에 표시된 HR은 해당 숙소를 이용할 수 있는 헌터 랭크를 의미합니다.", True)
     s += '<div class="gtabs seas" data-g="room">'
     for i, r in enumerate(data):
         s += TabBtn("data-t", i, IcoCls(S(r, "icon")) + T(S(r, "japanese")) + (f' <span class="cnt">HR{H(S(r,"rank"))} 이상 부터</span>' if S(r, "rank") not in ("", "0") else ' <span class="cnt">처음부터</span>'))

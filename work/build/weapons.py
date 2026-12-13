@@ -210,9 +210,8 @@ def detail(n):
     return s
 
 def weapons_tree(nodes):
-    s = head("weapons.html", "무기 강화 트리",
-             '생산(처음 만들기)에서 최종 강화까지 화살표로 잇습니다. 가로로 이어지는 줄이 본줄, 아래로 갈라지는 줄이 「파생」입니다. '
-             '<b>아이콘을 누르면</b> 성능과 생산・강화 소재가 나옵니다. 아이콘 색 = 레어도. <a href="weapons-table.html">표로 보기</a>')
+    s = head("weapons.html", "무기 강화 트리", "생산(최초 제작)부터 최종 강화까지 화살표로 연결되어 있습니다. 가로로 이어지는 경로는 본 계보, 아래로 갈라지는 경로는 「파생」입니다. 아이콘을 클릭하면 무기의 성능과 생산・강화에 필요한 소재를 확인할 수 있습니다. 아이콘 색상은 레어도를 나타냅니다."
+             ' <a href="weapons-table.html">표로 보기</a>')
     s += SearchBox("무기 이름 찾기")
     s += '<div class="vtabs wtabs">' + "".join(TabBtn("data-c", i, Ico("white", ic) + H(Tk(ja))) for i, (k, _, ja, ic) in enumerate(CLASSES)) + "</div>\n"
     nh = lambda n: Ico(RC(n.w.get("rarity")), cls_icon(n.key)) + f'<span class="nm">{NB(Tk(S(n.w,"japanese"),"weapon"))}</span>'
