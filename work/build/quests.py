@@ -58,13 +58,24 @@ def groups():
 
 def qid(key, gi, n): return f"q-{key[:-6]}-{gi}-{n}"
 
+# 위키 JSON 은 같은 자리의 아종・희소종 퀘스트를 원종 퀘스트 이름으로 묶어 둠 → 게임 텍스트(퀘스트 목표)로 확인한 실제 이름
+RENAME = {("ジャングルの女王", "桜リオレイアの討伐"): "桜舞う密林", ("リオレウス討伐指令", "蒼リオレウスの討伐"): "蒼き火竜の咆哮",
+          ("ジャングルの女王", "金リオレイアの討伐"): "幻の金竜を探して", ("リオレウス討伐指令", "銀リオレウスの討伐"): "森と丘の銀竜",
+          ("天と地の怒り", "金リオレイアと銀リオレウスの討伐"): "右手に火輪、左手に月輪"}
+
 def init_links():
     EN.update(bestiary.en_map())
+    for key, gi, title, r in groups():
+        for q in r["quests"]:
+            nj = RENAME.get((S(q, "japanese"), S(q, "goalJapanese")))
+            if nj: q["japanese"] = nj
     for key, gi, title, r in groups():
         for n, q in enumerate(r["quests"]):
             j = S(q, "japanese")
             if j and j not in QLINK: QLINK[j] = f"quests.html#{qid(key, gi, n)}"
-            if j and S(q, "goalJapanese"): bestiary.GLINK.setdefault((j, S(q, "goalJapanese")), f"quests.html#{qid(key, gi, n)}")
+            if j and S(q, "goalJapanese"):
+                k2 = (j, S(q, "goalJapanese")); u = f"quests.html#{qid(key, gi, n)}"
+                if k2 not in bestiary.GLINK or (key == "townQuests" and S(r, "category") == "g"): bestiary.GLINK[k2] = u
 
 def quest(q, id_, key, r):
     st = S(q, "stars") or S(r, "stars")
@@ -85,7 +96,7 @@ def quest(q, id_, key, r):
     if S(q, "prerequisitesJapanese"): cond.append("🔓 " + T(S(q, "prerequisitesJapanese")))
     elif S(q, "prerequisites"): cond.append("🔓 " + P(S(q, "prerequisites")))
     if S(q, "detailsJapanese") == "防具未装備": cond.append("⚠️ " + T("防具未装備"))
-    rare = (S(q, "japanese"), S(q, "goalJapanese")) in bestiary.RARE_Q
+    rare = S(q, "japanese") in ("森と丘の銀竜", "幻の金竜を探して", "右手に火輪、左手に月輪")
     if rare: cond.append("🔓 희소종 출현 조건 필요 (아래 참고)")
     if cond: s += '<p class="qcond"><b>조건</b> ' + '<span class="sep">·</span>'.join(cond) + "</p>"
     info = []

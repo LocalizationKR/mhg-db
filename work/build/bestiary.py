@@ -3,21 +3,31 @@ import os, re
 from common import *
 
 GLINK = {}  # (퀘스트 일본어 이름, 목표 일본어) → 퀘스트 링크 (quests.init_links 가 채움)
-RARE_Q = [("ジャングルの女王", "金リオレイアの討伐"), ("リオレウス討伐指令", "銀リオレウスの討伐"), ("天と地の怒り", "金リオレイアと銀リオレウスの討伐")]
+RARE_Q = [("リオレウス討伐指令", "リオレウスの討伐"), ("蒼き火竜の咆哮", "蒼リオレウスの討伐"), ("森と丘の銀竜", "銀リオレウスの討伐"),
+          ("ジャングルの女王", "リオレイアの討伐"), ("桜舞う密林", "桜リオレイアの討伐"), ("幻の金竜を探して", "金リオレイアの討伐"),
+          ("天と地の怒り", "リオレイアとリオレウスの討伐"), ("右手に火輪、左手に月輪", "金リオレイアと銀リオレウスの討伐")]
+
+def _ql(j, g):
+    name = f"「{T(j, 'quest')}」"
+    return f'<a href="{GLINK[(j, g)]}">{name}</a>' if (j, g) in GLINK else name
 
 def rare_unlock(mid=None):
-    """리오레우스/리오레이아 희소종 퀘스트 받는 방법"""
-    qs = []
-    for j, g in RARE_Q:
-        if mid == "gold-rathian" and "金" not in g: continue
-        if mid == "silver-rathalos" and "銀" not in g: continue
-        name = T(j, "quest"); tgt = T(g)
-        qs.append((f'<a href="{GLINK[(j, g)]}">「{name}」</a>' if (j, g) in GLINK else f"「{name}」") + f' <span class="meta">({tgt})</span>')
-    return ('<div class="unlock"><b>🔓 퀘스트 받는 방법</b><ul>'
-            + f'<li>집회소 G급 ★8 퀘스트: {", ".join(qs)}</li>'
-            + '<li>같은 이름의 퀘스트가 일반종・아종・희소종 판으로 따로 있으며, 희소종 판은 조건을 채워야 목록에 나타납니다.</li>'
-            + '<li>조건(일본 몬스터헌터 대사전 위키 기준): 키린을 제외한 거의 모든 대형 몬스터를 <b>최대 금관 크기</b>로 토벌하고, 리오레우스・리오레이아의 <b>일반종과 아종 퀘스트</b>를 모두 클리어해야 합니다.</li>'
-            + '<li>출현 조건이 매우 까다로운 몬스터로 알려져 있습니다.</li></ul></div>\n')
+    """리오레우스/리오레이아 희소종 퀘스트 받는 방법 (Wii판, 야후 지혜주머니 답변 + 게임 텍스트로 퀘스트 이름 확인)"""
+    Q = {k[0]: _ql(*k) for k in RARE_Q}
+    rows = []
+    if mid in (None, "silver-rathalos"):
+        rows.append(f'<li><b>리오레우스 희소종</b> {Q["森と丘の銀竜"]}: G급 {Q["リオレウス討伐指令"]} → {Q["蒼き火竜の咆哮"]} 클리어 + 공통 금관 조건</li>')
+    if mid in (None, "gold-rathian"):
+        rows.append(f'<li><b>리오레이아 희소종</b> {Q["幻の金竜を探して"]}: G급 {Q["ジャングルの女王"]} → {Q["桜舞う密林"]} 클리어 + 공통 금관 조건</li>')
+    if mid is None:
+        rows.append(f'<li><b>희소종 2마리</b> {Q["右手に火輪、左手に月輪"]}: G급 {Q["天と地の怒り"]} 클리어 + 공통 금관 조건</li>')
+    return ('<div class="unlock"><b>🔓 퀘스트 받는 방법</b> <span class="meta">(Wii판)</span><ul>'
+            + '<li>온라인 집회소(거리) 퀘스트 G급 ★8 (HR27~30)에만 나오며, 마을 오프라인 퀘스트에는 나오지 않습니다.</li>'
+            + "".join(rows)
+            + '<li><b>공통 금관 조건</b>: 키린・도스람포스・도스게네포스・도스이오스를 뺀 모든 대형 몬스터를 <b>최대 금관 크기</b>로 토벌. '
+              '마을 퀘스트에만 나오는 모노블로스・모노블로스 아종의 금관도 필요합니다. (제외 대상을 키린・라오샨룽으로 적은 답변도 있음)</li>'
+            + '<li class="meta">출처: <a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q1360194163" target="_blank" rel="noopener">Yahoo! 知恵袋 질문 답변</a> (유저 답변이라 공식 정보는 아님)</li>'
+            + '</ul></div>\n')
 
 SPEC = {
     "조룡종": ["velociprey", "giaprey", "velocidrome", "genprey", "gendrome", "ioprey", "iodrome", "yian-kut-ku", "blue-yian-kut-ku", "gypceros", "purple-gypceros"],
