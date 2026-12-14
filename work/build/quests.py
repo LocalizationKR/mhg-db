@@ -82,7 +82,7 @@ RENAME = {
 NAMEFIX = {"初めてのモンスター討伐": "初めてのモンスター討伐！"}
 
 # 게임 코드(퀘스트 표시 판정 0x80040390)에서 찾은 출현 조건 (한글패치 작업, 12-14). 크기 기록(%) 해석은 코드 기준
-LAO = "리오레우스 최대 크기 기록 114% 이상이면 출현"; LAI = "리오레이아 최대 크기 기록 118% 이상이면 출현"
+LAO = "리오레우스 길이 : 1857.5 이상 토벌 기록(은관)이 있으면 출현"; LAI = "리오레이아 길이 : 1941.8 이상 토벌 기록(은관)이 있으면 출현"  # 기준 크기 ×114% / ×118% = 은관 경계
 COND_EXTRA = {("villageQuests", 5, "激闘！蒼の火竜"): LAO, ("villageQuests", 5, "砂漠に咲く桜"): LAI,
               ("villageQuests", 5, "桜色の雌火竜を倒せ！"): LAI,
               ("townQuests", 5, "蒼き火竜の咆哮"): LAO, ("townQuests", 5, "桜舞う密林"): LAI,
@@ -184,7 +184,7 @@ def build():
         s += "</div>\n"
         for j, (gi, t, r) in enumerate(mine):
             s += f'<section class="grp gpanel{Off(j)}" data-g="g-{key}" data-t="{j}"><h2>{t}</h2>\n'
-            if key == "villageQuests" and str(S(r, "stars")) == "5": s += '<p class="note">★5 퀘스트 12개 중 9개는 처음부터 나오고, 「격투! 창화룡」・「사막에 핀 벚꽃」・「벚꽃 자화룡 토벌!」 3개는 리오레우스/리오레이아 크기 기록 조건을 채워야 나옵니다.</p>'
+            if key == "villageQuests" and str(S(r, "stars")) == "5": s += '<p class="note">★5 퀘스트 12개 중 9개는 처음부터 나오고, 「격투! 창화룡」・「사막에 핀 벚꽃」・「벚꽃 자화룡 토벌!」 3개는 리오레우스/리오레이아 은관 크기(길이) 토벌 기록이 있어야 나옵니다.</p>'
             for n, q in enumerate(r["quests"]): s += quest(q, qid(key, gi, n), key, r)
             s += "</section>\n"
         s += "</section>\n"
