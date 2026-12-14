@@ -46,7 +46,7 @@ def build():
     s += '<section class="grp card pc"><h2>🌐 온라인 (사설 서버)</h2><ul>'
     s += '<li>온라인판을 돌핀에서 그대로 실행하면 됩니다 (Riivolution 필요 없음).</li>'
     s += '<li>DNS 자동 → 「도시로」 → Brave 서버.</li>'
-    s += '<li>에뮬 사용시 터보,배속 모드 쓰면 튕길 수 있으니 지양해주세요. 치트키도 마찬가지 입니다.</li></ul></section>\n'
+    s += '<li><b style="color:#e5484d">에뮬 사용시 터보,배속 모드 쓰면 튕길 수 있으니 지양해주세요. 치트키도 마찬가지 입니다.</b></li></ul></section>\n'
 
     s += '<section class="grp card pc"><h2>📝 자료와 라이선스</h2><ul>'
     s += '<li>한글 폰트: 한글날팀 PSP용 한글 폰트(몬스터헌터 포터블 2nd G 한글 패치) 기반. 일부 작은 글자는 갈무리(Galmuri, SIL OFL 1.1)</li>'
