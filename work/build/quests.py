@@ -113,7 +113,7 @@ def init_links():
 def quest(q, id_, key, r):
     st = S(q, "stars") or S(r, "stars")
     title = T(S(q, "japanese"), "quest") if S(q, "japanese") else T(S(q, "weaponJapanese"))
-    s = f'<details class="q" id="{id_}"><summary><span class="qs">{stars(st) if key != "trainingQuests" else IcoCls(S(q,"weaponIcon"))}</span><span class="qt"><b>{title}</b>{" 🗝️" if q.get("key") else ""}</span>'
+    s = f'<details class="q" id="{id_}"><summary><span class="qs">{stars(st) if key != "trainingQuests" else IcoCls(S(q,"weaponIcon"))}</span><span class="qt"><b>{title}</b>{" 🗝️" if q.get("key") else ""}@@LOCK@@</span>'
     meta = []
     if S(q, "areaJapanese") or S(r, "areaJapanese"): meta.append(T(S(q, "areaJapanese") or S(r, "areaJapanese")))
     if S(q, "time") not in ("", "??"): meta.append(f'{H(S(q,"time"))}분')
@@ -133,6 +133,7 @@ def quest(q, id_, key, r):
     if S(q, "detailsJapanese") == "防具未装備": cond.append("⚠️ " + T("防具未装備"))
     rare = S(q, "japanese") in ("森と丘の銀竜", "幻の金竜を探して", "右手に火輪、左手に月輪")
     if rare: cond.append("🔓 희소종 출현 조건 필요 (아래 참고)")
+    s = s.replace("@@LOCK@@", ' <span title="출현 조건이 있는 퀘스트">🔒</span>' if any(c.startswith("🔓") for c in cond) else "", 1)
     if cond: s += '<p class="qcond"><b>조건</b> ' + '<span class="sep">·</span>'.join(cond) + "</p>"
     info = []
     lm = q.get("largeMonsters") or []
@@ -165,7 +166,7 @@ def quest(q, id_, key, r):
 
 def build():
     gs = groups()
-    s = head("quests.html", "퀘스트 목록", "퀘스트 항목을 클릭하면 목표・수행 조건・몬스터 체력・보수 등 상세 정보를 확인 할 수 있습니다.<br>🗝️ 표시가 있는 퀘스트는 키 퀘스트입니다.", True)
+    s = head("quests.html", "퀘스트 목록", "퀘스트 항목을 클릭하면 목표・수행 조건・몬스터 체력・보수 등 상세 정보를 확인 할 수 있습니다.<br>🗝️ 표시가 있는 퀘스트는 키 퀘스트, 🔒 표시가 있는 퀘스트는 출현 조건이 필요한 퀘스트입니다.", True)
     cats = []
     for key, gi, title, r in gs:
         if key not in cats: cats.append(key)
