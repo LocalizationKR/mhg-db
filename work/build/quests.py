@@ -81,6 +81,13 @@ RENAME = {
     ("天と地の怒り", "金リオレイアと銀リオレウスの討伐"): "右手に火輪、左手に月輪"}
 NAMEFIX = {"初めてのモンスター討伐": "初めてのモンスター討伐！"}
 
+# 게임 코드(퀘스트 표시 판정 0x80040390)에서 찾은 출현 조건 (한글패치 작업, 12-14). 크기 기록(%) 해석은 코드 기준
+LAO = "리오레우스 최대 크기 기록 114% 이상이면 출현"; LAI = "리오레이아 최대 크기 기록 118% 이상이면 출현"
+COND_EXTRA = {("villageQuests", 5, "激闘！蒼の火竜"): LAO, ("villageQuests", 5, "砂漠に咲く桜"): LAI,
+              ("villageQuests", 5, "桜色の雌火竜を倒せ！"): LAI,
+              ("townQuests", 5, "蒼き火竜の咆哮"): LAO, ("townQuests", 5, "桜舞う密林"): LAI,
+              ("villageQuests", 3, "大怪鳥イャンクックを倒せ！"): "「밀림의 대괴조」 클리어 후 출현"}
+
 def _fix(q):
     """게임 텍스트와 대조해 위키 JSON 의 퀘스트 이름・목표 오류 바로잡기"""
     j, g = S(q, "japanese"), S(q, "goalJapanese")
@@ -119,6 +126,8 @@ def quest(q, id_, key, r):
     if q.get("key"): cond.append("🗝️ 키 퀘스트 (클리어하면 긴급 퀘스트가 열림)")
     if S(q, "hrRequire"): cond.append(f'🎖️ HR {H(S(q,"hrRequire"))} 이상')
     if S(q, "hrRange"): cond.append(f'🎖️ HR {H(S(q,"hrRange"))}')
+    ce = COND_EXTRA.get((key, int(st) if str(st).isdigit() else st, S(q, "japanese")))
+    if ce: cond.append("🔓 " + ce)
     if S(q, "prerequisitesJapanese"): cond.append("🔓 " + T(S(q, "prerequisitesJapanese")))
     elif S(q, "prerequisites"): cond.append("🔓 " + P(S(q, "prerequisites")))
     if S(q, "detailsJapanese") == "防具未装備": cond.append("⚠️ " + T("防具未装備"))
@@ -175,6 +184,7 @@ def build():
         s += "</div>\n"
         for j, (gi, t, r) in enumerate(mine):
             s += f'<section class="grp gpanel{Off(j)}" data-g="g-{key}" data-t="{j}"><h2>{t}</h2>\n'
+            if key == "villageQuests" and str(S(r, "stars")) == "5": s += '<p class="note">★5 퀘스트 12개 중 9개는 처음부터 나오고, 「격투! 창화룡」・「사막에 핀 벚꽃」・「벚꽃 자화룡 토벌!」 3개는 리오레우스/리오레이아 크기 기록 조건을 채워야 나옵니다.</p>'
             for n, q in enumerate(r["quests"]): s += quest(q, qid(key, gi, n), key, r)
             s += "</section>\n"
         s += "</section>\n"
