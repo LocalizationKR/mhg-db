@@ -51,6 +51,14 @@
   //  같은 탭(세션)에서는 하루에 한 번만 올리고, 다른 페이지에서는 저장해 둔 값을 보여 준다. (MH2 DOS DB 와 같은 방식)
   function visits() {
     if (!/(^|\.)github\.io$/.test(location.hostname)) return;
+    // 방문 통계(GoatCounter, 사이트 주인만 대시보드를 봄): MH2 DOS DB 와 같은 acropils 계정에 함께 센다(사용자 요청, 12-14). 페이지 주소로 두 사이트가 구분됨
+    try {
+      var gq = "?p=" + encodeURIComponent(location.pathname + location.search) + "&t=" + encodeURIComponent(document.title) +
+        "&r=" + encodeURIComponent(document.referrer) + "&s=" + screen.width + "&q=" + encodeURIComponent(location.search) +
+        "&b=" + (navigator.webdriver ? 153 : 0) + "&rnd=" + Math.random().toString(36).slice(2, 7);
+      var gu = "https://acropils.goatcounter.com/count" + gq;
+      if (!(navigator.sendBeacon && navigator.sendBeacon(gu))) { var gi = new Image(); gi.src = gu; }
+    } catch (e) {}
     var st = document.createElement("style");
     st.textContent = "#visits{margin:24px 0 -24px;font:12px/1.4 \"Wanted Sans\",\"Spoqa Han Sans Neo\",sans-serif;color:var(--sub);white-space:nowrap}" +
       "#visits span{margin-right:10px}#visits b{color:var(--acc);font-weight:700}";
