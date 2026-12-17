@@ -12,7 +12,7 @@ def _ql(j, g):
     return f'<a href="{GLINK[(j, g)]}">{name}</a>' if (j, g) in GLINK else name
 
 def rare_unlock(mid=None):
-    """리오레우스/리오레이아 희소종 퀘스트 받는 방법 (Wii판, 야후 지혜주머니 답변 + 게임 텍스트로 퀘스트 이름 확인)"""
+    """리오레우스/리오레이아 희소종 퀘스트 받는 방법 (Wii판, main.dol 0x8028E120 출현 판정과 세이브 크기 기록으로 확인)"""
     Q = {k[0]: _ql(*k) for k in RARE_Q}
     rows = []
     if mid in (None, "silver-rathalos"):
