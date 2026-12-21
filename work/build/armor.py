@@ -168,7 +168,7 @@ def howto(j):
 
 def armor_row(p):
     a = p.a
-    cells = [Ico(RC(a.get("rarity")), PARTS[p.part]) + "<b>" + TJ(S(a, "japanese"), "", "armor") + "</b>" + (f'<div class="note">{HR(a.get("rankNum"))}</div>' if HR(a.get("rankNum")) else "") + (f'<div class="howto">🔑 {howto(S(a,"japanese"))}</div>' if howto(S(a, "japanese")) else ""),
+    cells = [Ico(RC(a.get("rarity")), PARTS[p.part]) + "<b>" + TJ(S(a, "japanese"), "", "armor") + "</b>" + (f'<div class="note">{HR(a.get("rankNum"))}</div>' if HR(a.get("rankNum")) else "") + (f'<div class="howto">{howto(S(a,"japanese"))}</div>' if howto(S(a, "japanese")) else ""),
              kind(a), Rar(S(a, "rarity")), H(S(a, "def")), res_spans(a.get("res", [0, 0, 0, 0])), skill_pts(a.get("skills", []), "<br>", True),
              Mats(a.get("mats"), "armor-mat"), Money(S(a, "forge"))]
     return f'<tr id="{p.id}">' + "".join(f"<td>{c}</td>" for c in cells) + "</tr>\n"
@@ -231,7 +231,7 @@ def build():
         s += "</div></div>"
     s += '</div>\n'
     sp = [p for p in allp if howto(p.name)]
-    s += '<section class="grp card" id="special"><h2>🔑 특수 피어스 얻는 법</h2>' + Table("ft", "이름", "스킬", "얻는 법")
+    s += '<section class="grp card" id="special"><h2>특수 피어스 얻는 법</h2>' + Table("ft", "이름", "스킬", "얻는 법")
     for p in sp:
         s += f'<tr><td><a href="{link.get(p.id, "#")}">{Ico(RC(p.a.get("rarity")), PARTS[p.part])}{TJ(p.name)}</a></td><td>{skill_pts(p.a.get("skills", []), "<br>", False)}</td><td>{howto(p.name)}</td></tr>\n'
     s += TEND + '<p class="note">출처: 게임 텍스트(촌장 대사・퀘스트 조건), 일본 <a href="https://wikiwiki.jp/nenaiko/%E9%98%B2%E5%85%B7/%E3%83%94%E3%82%A2%E3%82%B9" target="_blank" rel="noopener">몬스터헌터 대사전 위키</a>. '

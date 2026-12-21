@@ -33,7 +33,7 @@ def build():
     s += "</div>\n"
     for i, r in enumerate(data):
         s += f'<section class="grp gpanel{Off(i)}" data-g="room" data-t="{i}"><h2>{IcoCls(S(r,"icon"), " big")}{TJ(S(r,"japanese"))} <span class="meta">' + (f'HR{H(S(r,"rank"))} 이상 부터' if S(r, "rank") not in ("", "0") else "처음부터") + "</span></h2>\n"
-        s += "<h3>식재료 <a class=\"meta\" href=\"#ing-index\">📍 얻는 곳 보기</a></h3>" + Table("ft meals", "종류", "식재료")
+        s += "<h3>식재료 <a class=\"meta\" href=\"#ing-index\">얻는 곳 보기</a></h3>" + Table("ft meals", "종류", "식재료")
         for k, n in CATS:
             ings = r.get(k) or []
             s += Tr(f'<b id="r{i}-{k}">{n}</b>', '<span class="plus">·</span>'.join(f'<span class="ing"><a href="#{slug(S(x,"j"))}" title="이 식재료가 나오는 방 보기">{TJ(S(x,"j"), where="meal")}</a></span>' for x in ings) or "-")
@@ -50,7 +50,7 @@ def build():
             for x in r.get(k) or []:
                 e = idx.setdefault(S(x, "j"), [n, []])
                 if i not in e[1]: e[1].append(i)
-    s += '<section class="grp" id="ing-index"><h2>📍 식재료 얻는 곳</h2>'
+    s += '<section class="grp" id="ing-index"><h2>식재료 얻는 곳</h2>'
     s += '<p class="note">식재료는 직접 채집하거나 사는 것이 아니라, 집회소 숙소의 방 등급에 따라 주방 아이루가 준비해 둡니다. 방 등급은 HR이 오르면 바꿀 수 있습니다. 방 이름을 누르면 그 방의 식재료 표로 이동합니다.</p>'
     s += Table("ft meals ingidx", "식재료", "종류", "나오는 방")
     for k, n in CATS:

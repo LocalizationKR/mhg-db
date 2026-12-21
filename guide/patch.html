@@ -3,13 +3,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file: https://acropils.goatcounter.com; font-src 'self' data: file:; connect-src 'self' https://hitscounter.dev https://acropils.goatcounter.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <title>한글 패치 | 몬스터헌터G (Wii) DB</title>
-<link rel="stylesheet" href="assets/guide.css?v=20261222">
+<link rel="stylesheet" href="assets/guide.css?v=20261222b">
 <link rel="stylesheet" href="assets/icons.css">
-<script src="assets/theme.js?v=20261222"></script>
+<script src="assets/theme.js?v=20261222b"></script>
 <style>
 .pbtns { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 18px; }
 .pbtns a { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); text-decoration:none; font-weight:700; }
-.pbtns a.main { background:var(--acc); border-color:var(--acc); color:#1d1915; }
+.pbtns a.main { background:var(--acc); border-color:var(--acc); color:var(--card); }
 .pshot { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:10px; margin:10px 0; }
 .pshot figure { margin:0; } .pshot img, .pimg { width:100%; max-width:640px; margin:8px auto; border-radius:6px; border:1px solid var(--line); display:block; }
 .pshot figcaption { color:var(--sub); font-size:13px; margin-top:4px; text-align:center; }
@@ -18,27 +18,27 @@
 .card.pc { padding:12px 16px; } .card.pc ol, .card.pc ul { margin:6px 0; padding-left:22px; line-height:1.8; }
 </style>
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="index.html"><img src="images/apple-touch-icon.png" alt="">몬스터헌터G (Wii) DB</a><nav><a href="index.html">홈</a><a href="weapons.html">무기</a><a href="armor.html">방어구</a><a href="armor-skills.html">스킬</a><a href="items.html">아이템</a><a href="bestiary.html">몬스터</a><a href="quests.html">퀘스트</a><a href="maps.html">지역</a><a href="meals.html">식사</a><a href="simulator.html">장비 시뮬</a><a href="patch.html" class="on">한글 패치</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">몬스터헌터G (Wii) DB</a><nav><a href="index.html">홈</a><a href="weapons.html">무기</a><a href="armor.html">방어구</a><a href="armor-skills.html">스킬</a><a href="items.html">아이템</a><a href="bestiary.html">몬스터</a><a href="quests.html">퀘스트</a><a href="maps.html">지역</a><a href="meals.html">식사</a><a href="simulator.html">장비 시뮬</a><a href="patch.html" class="on">한글 패치</a></nav></div></header>
 <main class="wrap">
 <h1>한글 패치</h1>
 <p class="sub">몬스터헌터G (Wii 일본판 ROMJ08) 비공식 한글 패치입니다.<br>게임 파일은 들어 있지 않으며, 가지고 있는 원본 디스크 이미지에 패치를 적용해 사용합니다.</p>
 <div class="tools"></div>
-<div class="pbtns"><a class="main" href="https://github.com/LocalizationKR/mhg-db/releases/latest/download/MHG_Wii_Korean_Patch.zip">⬇ 한글 패치 받기 (최신판 zip)</a><a href="https://github.com/LocalizationKR/mhg-db/releases/latest" target="_blank" rel="noopener">📄 릴리스 노트・이전 버전</a></div>
+<div class="pbtns"><a class="main" href="https://github.com/LocalizationKR/mhg-db/releases/latest/download/MHG_Wii_Korean_Patch.zip">한글 패치 받기 (최신판 zip)</a><a href="https://github.com/LocalizationKR/mhg-db/releases/latest" target="_blank" rel="noopener">릴리스 노트・이전 버전</a></div>
 <div class="pshot"><figure><img src="images/patch/title.webp" alt="한글 타이틀 화면" loading="lazy"><figcaption>타이틀 화면</figcaption></figure><figure><img src="images/patch/village_menu.webp" alt="마을 메뉴" loading="lazy"><figcaption>마을 메뉴</figcaption></figure><figure><img src="images/patch/bestiary.webp" alt="몬스터 토벌 기록" loading="lazy"><figcaption>몬스터 토벌 기록</figcaption></figure></div>
-<section class="grp card pc"><h2>🆕 2026-12-15 판: 몬스터 행동 버그 수정</h2><p>이전 판(2026-12-14b까지)은 한글 글자를 넣는 과정에서 게임 프로그램(main.dol)의 숫자 데이터 98곳을 잘못 덮어써, <b>푸르푸르가 동굴에서 착지하지 않거나 가노토토스가 음폭탄에 반응하지 않는</b> 등 몬스터 행동이 원래와 달라질 수 있었습니다. 이번 판에서 이 데이터를 원본 그대로 되돌렸습니다 (번역 내용은 같음). 제보해 주신 분께 감사드립니다.</p><p class="note"><b>이전 판을 쓰시던 분은 최신 zip으로 한글판을 다시 만들어 주세요.</b> 세이브 데이터는 그대로 쓸 수 있습니다. 일반판・온라인판・Wii U 모두 해당됩니다.</p></section>
-<section class="grp card pc"><h2>📊 번역 범위</h2><div class="tw"><table class="ft"><thead><tr><th>항목</th><th>분량</th><th>진행률</th></tr></thead><tbody>
+<section class="grp card pc"><h2>2026-12-15 판: 몬스터 행동 버그 수정</h2><p>이전 판(2026-12-14b까지)은 한글 글자를 넣는 과정에서 게임 프로그램(main.dol)의 숫자 데이터 98곳을 잘못 덮어써, <b>푸르푸르가 동굴에서 착지하지 않거나 가노토토스가 음폭탄에 반응하지 않는</b> 등 몬스터 행동이 원래와 달라질 수 있었습니다. 이번 판에서 이 데이터를 원본 그대로 되돌렸습니다 (번역 내용은 같음). 제보해 주신 분께 감사드립니다.</p><p class="note"><b>이전 판을 쓰시던 분은 최신 zip으로 한글판을 다시 만들어 주세요.</b> 세이브 데이터는 그대로 쓸 수 있습니다. 일반판・온라인판・Wii U 모두 해당됩니다.</p></section>
+<section class="grp card pc"><h2>번역 범위</h2><div class="tw"><table class="ft"><thead><tr><th>항목</th><th>분량</th><th>진행률</th></tr></thead><tbody>
 <tr><td>게임 안 문자열</td><td>14,983개 <span class="meta">(원래 영문인 메뉴・기호・숫자 서식 100개 제외)</span></td><td><span class="bar"><i style="width:100%"></i></span>100%</td></tr>
 <tr><td>고정 길이 표</td><td>96개 <span class="meta">(오늘의 식재료 75종, 장비 비교창 서식, 조합서 등)</span></td><td><span class="bar"><i style="width:100%"></i></span>100%</td></tr>
 <tr><td>그림</td><td>8장 <span class="meta">(타이틀 로고, 경고 화면, 세이브 배너, Wii 메뉴 배너・아이콘 등)</span></td><td><span class="bar"><i style="width:100%"></i></span>100%</td></tr>
 <tr><td>온라인 이벤트 퀘스트</td><td>457개 <span class="meta">(온라인판: 서버에서 받는 퀘스트 이름・의뢰문)</span></td><td><span class="bar"><i style="width:100%"></i></span>100%</td></tr>
 </tbody></table></div>
 </section>
-<section class="grp card pc"><h2>🛠️ 적용 방법 (Windows)</h2><ol><li>받은 zip을 풀고, 원본 게임 파일(RVZ / ISO / WBFS / WIA)을 <b>한글패치_적용.bat</b> 위에 끌어다 놓습니다.</li><li><b>판</b>을 고릅니다: 1 일반판 / 2 온라인판(사설 서버 접속)</li><li><b>형식</b>을 고릅니다: 1 RVZ(돌핀, 권장) / 2 ISO(실기 USB 로더・돌핀) / 3 WBFS(Wii 실기 USB 로더) / 4 Wii U(vWii USB 로더・인젝트)</li><li><b>결과물</b> 폴더에 한글판이 만들어집니다 (2~5분).</li></ol><img class="pimg" src="images/patch/how_to_patch.webp" alt="한글패치 사용 방법" loading="lazy"><p class="note"><b>Wii U</b>: 형식 4를 고르면 Wii U용 WBFS와 「Wii U 안내.txt」가 만들어집니다. vWii의 USB 로더(USB Loader GX + vWii용 d2x cIOS)로 실행하거나, WiiVC 인젝터로 Wii U 메뉴에 넣어 게임패드로 할 수 있습니다. 인젝터용 Wii U 키・베이스 게임은 들어 있지 않습니다.</p><p class="note">실기(Wii, Wii U vWii)에서 쓰시는 분은 2026-12-14 판 이후의 bat으로 ISO・WBFS를 다시 만들어 주세요. 이전 판으로 만든 ISO・WBFS는 실기에서 멈출 수 있습니다.</p><p class="note">Mac・Linux・Steam Deck 은 디스크 안 파일 3개에 직접 xdelta 패치를 거는 방법을 씁니다. 자세한 순서는 <a href="https://github.com/LocalizationKR/mhg-db/releases/latest" target="_blank" rel="noopener">릴리스 노트</a>와 zip 안의 읽어주세요.txt 를 보세요.</p></section>
-<section class="grp card pc"><h2>🌐 온라인 (사설 서버)</h2><ul><li>온라인판을 돌핀에서 그대로 실행하면 됩니다 (Riivolution 필요 없음).</li><li>DNS 자동 → 「도시로」 → Brave 서버.</li><li><b style="color:#e5484d">에뮬 사용시 터보,배속 모드 쓰면 튕길 수 있으니 지양해주세요. 치트키도 마찬가지 입니다.</b></li></ul></section>
-<section class="grp card pc"><h2>📝 자료와 라이선스</h2><ul><li>한글 폰트: 한글날팀 PSP용 한글 폰트(몬스터헌터 포터블 2nd G 한글 패치) 기반. 일부 작은 글자는 갈무리(Galmuri, SIL OFL 1.1)</li><li>타이틀 로고 한글: a유토피아</li><li>용어: 한글날팀 MHP2G 번역, 몬스터 이름은 나무위키 표기</li><li>동봉 도구: DolphinTool (GPL-2.0+), xdelta3 (GPL-2.0), Wiimms ISO Tools (GPL-2.0)</li><li>게임 이미지 파일은 공유하지 마십시오. Monster Hunter는 CAPCOM의 상표이며, 이 패치는 CAPCOM과 관련 없는 비공식 팬 번역입니다.</li></ul></section>
+<section class="grp card pc"><h2>적용 방법 (Windows)</h2><ol><li>받은 zip을 풀고, 원본 게임 파일(RVZ / ISO / WBFS / WIA)을 <b>한글패치_적용.bat</b> 위에 끌어다 놓습니다.</li><li><b>판</b>을 고릅니다: 1 일반판 / 2 온라인판(사설 서버 접속)</li><li><b>형식</b>을 고릅니다: 1 RVZ(돌핀, 권장) / 2 ISO(실기 USB 로더・돌핀) / 3 WBFS(Wii 실기 USB 로더) / 4 Wii U(vWii USB 로더・인젝트)</li><li><b>결과물</b> 폴더에 한글판이 만들어집니다 (2~5분).</li></ol><img class="pimg" src="images/patch/how_to_patch.webp" alt="한글패치 사용 방법" loading="lazy"><p class="note"><b>Wii U</b>: 형식 4를 고르면 Wii U용 WBFS와 「Wii U 안내.txt」가 만들어집니다. vWii의 USB 로더(USB Loader GX + vWii용 d2x cIOS)로 실행하거나, WiiVC 인젝터로 Wii U 메뉴에 넣어 게임패드로 할 수 있습니다. 인젝터용 Wii U 키・베이스 게임은 들어 있지 않습니다.</p><p class="note">실기(Wii, Wii U vWii)에서 쓰시는 분은 2026-12-14 판 이후의 bat으로 ISO・WBFS를 다시 만들어 주세요. 이전 판으로 만든 ISO・WBFS는 실기에서 멈출 수 있습니다.</p><p class="note">Mac・Linux・Steam Deck 은 디스크 안 파일 3개에 직접 xdelta 패치를 거는 방법을 씁니다. 자세한 순서는 <a href="https://github.com/LocalizationKR/mhg-db/releases/latest" target="_blank" rel="noopener">릴리스 노트</a>와 zip 안의 읽어주세요.txt 를 보세요.</p></section>
+<section class="grp card pc"><h2>온라인 (사설 서버)</h2><ul><li>온라인판을 돌핀에서 그대로 실행하면 됩니다 (Riivolution 필요 없음).</li><li>DNS 자동 → 「도시로」 → Brave 서버.</li><li><b style="color:#e5484d">에뮬 사용시 터보,배속 모드 쓰면 튕길 수 있으니 지양해주세요. 치트키도 마찬가지 입니다.</b></li></ul></section>
+<section class="grp card pc"><h2>자료와 라이선스</h2><ul><li>한글 폰트: 한글날팀 PSP용 한글 폰트(몬스터헌터 포터블 2nd G 한글 패치) 기반. 일부 작은 글자는 갈무리(Galmuri, SIL OFL 1.1)</li><li>타이틀 로고 한글: a유토피아</li><li>용어: 한글날팀 MHP2G 번역, 몬스터 이름은 나무위키 표기</li><li>동봉 도구: DolphinTool (GPL-2.0+), xdelta3 (GPL-2.0), Wiimms ISO Tools (GPL-2.0)</li><li>게임 이미지 파일은 공유하지 마십시오. Monster Hunter는 CAPCOM의 상표이며, 이 패치는 CAPCOM과 관련 없는 비공식 팬 번역입니다.</li></ul></section>
 
 <footer>자료: <a href="https://wiki.mholdschool.com/mhg/">Monster Hunter Oldschool MHG Wiki</a> (mmPotato 「モンスターハンターＧ解析」 등)<br>용어는 Wii 「몬스터헌터G」 한글 패치 표기를 따랐습니다. 아이콘은 같은 위키의 것입니다.<br>
-글꼴: <a href="fonts/LICENSE_SpoqaHanSansNeo.txt">Spoqa Han Sans Neo</a>, 영문 <a href="fonts/LICENSE_WantedSans.txt">Wanted Sans</a>, 제목 <a href="fonts/LICENSE_BlackHanSans.txt">Black Han Sans</a>, 일본어 <a href="fonts/LICENSE_MPLUSRounded1c.txt">M PLUS Rounded 1c</a> (SIL Open Font License 1.1). 게임 이름・용어의 권리는 CAPCOM 에 있습니다. 비영리 팬 공략입니다.</footer>
+글꼴: <a href="fonts/LICENSE_SpoqaHanSansNeo.txt">Spoqa Han Sans Neo</a>, 영문 <a href="fonts/LICENSE_WantedSans.txt">Wanted Sans</a>, 일본어 <a href="fonts/LICENSE_MPLUSRounded1c.txt">M PLUS Rounded 1c</a> (SIL Open Font License 1.1). 게임 이름・용어의 권리는 CAPCOM 에 있습니다. 비영리 팬 공략입니다.</footer>
 </main>
 <script src="assets/guide.js"></script>
 </body></html>
