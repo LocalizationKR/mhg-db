@@ -36,7 +36,7 @@ def build():
 
     s += '<section class="grp card pc"><h2>적용 방법 (Windows)</h2><ol>'
     s += '<li>받은 zip을 풀고, 원본 게임 파일(RVZ / ISO / WBFS / WIA)을 <b>한글패치_적용.bat</b> 위에 끌어다 놓습니다.</li>'
-    s += '<li><b>판</b>을 고릅니다: 1 일반판 / 2 온라인판(사설 서버 접속)</li>'
+    s += '<li><b>판</b>을 고릅니다: 1 일반판 / 2 온라인판(사설 서버용, 현재 접속 불가)</li>'
     s += '<li><b>형식</b>을 고릅니다: 1 RVZ(돌핀, 권장) / 2 ISO(실기 USB 로더・돌핀) / 3 WBFS(Wii 실기 USB 로더) / 4 Wii U(vWii USB 로더・인젝트)</li>'
     s += '<li><b>결과물</b> 폴더에 한글판이 만들어집니다 (2~5분).</li></ol>'
     s += '<img class="pimg" src="images/patch/how_to_patch.webp" alt="한글패치 사용 방법" loading="lazy">'
@@ -44,7 +44,7 @@ def build():
     s += '<p class="note">실기(Wii, Wii U vWii)에서 쓰시는 분은 2026-12-14 판 이후의 bat으로 ISO・WBFS를 다시 만들어 주세요. 이전 판으로 만든 ISO・WBFS는 실기에서 멈출 수 있습니다.</p>'
     s += f'<p class="note">Mac・Linux・Steam Deck 은 디스크 안 파일 3개에 직접 xdelta 패치를 거는 방법을 씁니다. 자세한 순서는 <a href="{REL}" target="_blank" rel="noopener">릴리스 노트</a>와 zip 안의 읽어주세요.txt 를 보세요.</p></section>\n'
 
-    s += '<section class="grp card pc"><h2>온라인 (사설 서버)</h2><ul>'
+    s += '<section class="grp card pc"><h2>온라인 (사설 서버)</h2><p><b>현재 서버가 닫혀 접속할 수 없습니다.</b> 지금은 일반판을 골라 주세요. 아래는 서버가 열려 있을 때의 접속 방법입니다.</p><ul>'
     s += '<li>온라인판을 돌핀에서 그대로 실행하면 됩니다 (Riivolution 필요 없음).</li>'
     s += '<li>DNS 자동 → 「도시로」 → Brave 서버.</li>'
     s += '<li><b style="color:#e5484d">에뮬 사용시 터보,배속 모드 쓰면 튕길 수 있으니 지양해주세요. 치트키도 마찬가지 입니다.</b></li></ul></section>\n'
