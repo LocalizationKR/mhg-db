@@ -26,6 +26,7 @@ def build():
     s += '<figure><img src="images/patch/village_menu.webp" alt="마을 메뉴" loading="lazy"><figcaption>마을 메뉴</figcaption></figure>'
     s += '<figure><img src="images/patch/bestiary.webp" alt="몬스터 토벌 기록" loading="lazy"><figcaption>몬스터 토벌 기록</figcaption></figure></div>\n'
 
+    s += '<section class="grp card pc"><h2>🆕 2026-12-15 판: 몬스터 행동 버그 수정</h2><p>이전 판(2026-12-14b까지)은 한글 글자를 넣는 과정에서 게임 프로그램(main.dol)의 숫자 데이터 98곳을 잘못 덮어써, <b>푸르푸르가 동굴에서 착지하지 않거나 가노토토스가 음폭탄에 반응하지 않는</b> 등 몬스터 행동이 원래와 달라질 수 있었습니다. 이번 판에서 이 데이터를 원본 그대로 되돌렸습니다 (번역 내용은 같음). 제보해 주신 분께 감사드립니다.</p><p class="note"><b>이전 판을 쓰시던 분은 최신 zip으로 한글판을 다시 만들어 주세요.</b> 세이브 데이터는 그대로 쓸 수 있습니다. 일반판・온라인판・Wii U 모두 해당됩니다.</p></section>\n'
     s += '<section class="grp card pc"><h2>📊 번역 범위</h2>' + Table("ft", "항목", "분량", "진행률")
     s += Tr("게임 안 문자열", "14,983개 <span class=\"meta\">(원래 영문인 메뉴・기호・숫자 서식 100개 제외)</span>", bar(100))
     s += Tr("고정 길이 표", "96개 <span class=\"meta\">(오늘의 식재료 75종, 장비 비교창 서식, 조합서 등)</span>", bar(100))

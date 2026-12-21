@@ -9,6 +9,7 @@ INPUT = os.environ.get("MHG_INPUT", os.path.join(ROOT, "work", "input"))
 HERE = os.path.dirname(__file__)
 
 SITE = "몬스터헌터G (Wii) DB"
+VER = "20261222"  # 스타일을 바꾸면 올린다 (브라우저에 남은 예전 스타일 방지)
 MISS = {}  # 사전에 없는 일본어 → 어디서
 
 _cache = {}
@@ -103,14 +104,14 @@ CSP = "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'
 
 def topbar(file):
     nav = "".join(f'<a href="{h}"' + (' class="on"' if h == file else "") + f">{n}</a>" for h, n in NAV)
-    return f'<header class="top"><div class="wrap"><a class="logo" href="index.html">{SITE}</a><nav>{nav}</nav></div></header>'
+    return f'<header class="top"><div class="wrap"><a class="logo" href="index.html"><img src="images/apple-touch-icon.png" alt="">{SITE}</a><nav>{nav}</nav></div></header>'
 
 def head(file, title, sub=None, search=False, extra_head=""):
     s = ('<!doctype html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
          + CSP + "\n" + FAV + "\n" + f"<title>{H(title)} | {SITE}</title>\n" if title != SITE else
          '<!doctype html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
          + CSP + "\n" + FAV + "\n" + f"<title>{SITE}</title>\n")
-    s += '<link rel="stylesheet" href="assets/guide.css">\n<link rel="stylesheet" href="assets/icons.css">\n<script src="assets/theme.js"></script>\n' + extra_head + "</head><body>\n"
+    s += '<link rel="stylesheet" href="assets/guide.css?v=' + VER + '">\n<link rel="stylesheet" href="assets/icons.css">\n<script src="assets/theme.js?v=' + VER + '"></script>\n' + extra_head + "</head><body>\n"
     s += topbar(file) + '\n<main class="wrap">\n<h1>' + H(title) + "</h1>\n"
     if sub: s += f'<p class="sub">{sub}</p>\n'
     s += '<div class="tools">'
@@ -120,7 +121,7 @@ def head(file, title, sub=None, search=False, extra_head=""):
 FOOTER = ('<footer>자료: <a href="https://wiki.mholdschool.com/mhg/">Monster Hunter Oldschool MHG Wiki</a> (mmPotato 「モンスターハンターＧ解析」 등)<br>'
           '용어는 Wii 「몬스터헌터G」 한글 패치 표기를 따랐습니다. 아이콘은 같은 위키의 것입니다.<br>\n'
           '글꼴: <a href="fonts/LICENSE_SpoqaHanSansNeo.txt">Spoqa Han Sans Neo</a>, 영문 <a href="fonts/LICENSE_WantedSans.txt">Wanted Sans</a>, '
-          '일본어 <a href="fonts/LICENSE_MPLUSRounded1c.txt">M PLUS Rounded 1c</a> (SIL Open Font License 1.1). 게임 이름・용어의 권리는 CAPCOM 에 있습니다. 비영리 팬 공략입니다.</footer>')
+          '제목 <a href="fonts/LICENSE_BlackHanSans.txt">Black Han Sans</a>, 일본어 <a href="fonts/LICENSE_MPLUSRounded1c.txt">M PLUS Rounded 1c</a> (SIL Open Font License 1.1). 게임 이름・용어의 권리는 CAPCOM 에 있습니다. 비영리 팬 공략입니다.</footer>')
 def foot(scripts=""):
     return "\n" + FOOTER + "\n</main>\n" + scripts + '<script src="assets/guide.js"></script>\n</body></html>\n'
 

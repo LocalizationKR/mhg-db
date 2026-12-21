@@ -43,6 +43,8 @@
     paint();
     var bar = document.querySelector("header.top .wrap");
     if (bar) bar.appendChild(btn); else { btn.classList.add("floating"); document.body.appendChild(btn); }
+    // 좁은 화면: 가로로 미는 메뉴에서 지금 페이지가 보이게
+    var on = document.querySelector("header.top nav a.on"); if (on) on.parentNode.scrollLeft = on.offsetLeft - (on.parentNode.clientWidth - on.offsetWidth) / 2;
     visits();
   }
 
