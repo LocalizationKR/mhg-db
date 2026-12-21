@@ -644,3 +644,10 @@ main > h1, main > .sub, main > .note, main section > h2, main section > .note, .
 .card, .card h2, .card .note, .card h3 { text-shadow:none !important; }
 main > .sub, .htop p { color:var(--ink); }
 footer { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 18px; }
+
+/* 상단 메뉴 「한글 패치」(MH2 DB 의 「의뢰」와 같은 효과, 12-22 사용자 요청): 금색 그라데이션 글씨 + 빛이 지나가는 반짝임 */
+nav .gold { font-weight: 700; background: linear-gradient(105deg, #c98f2a 0%, #f2c75a 30%, #ffe9a3 42%, #fffdf2 50%, #ffe9a3 58%, #f2c75a 70%, #c98f2a 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: goldshine 3.2s linear infinite; filter: drop-shadow(0 0 4px rgba(240, 190, 80, .35)); }
+nav a:hover .gold { filter: drop-shadow(0 0 6px rgba(255, 215, 110, .7)); }
+:root[data-theme="light"] nav .gold { background-image: linear-gradient(105deg, #7d5205 0%, #a87210 32%, #c8901c 43%, #e8b83e 50%, #c8901c 57%, #a87210 68%, #7d5205 100%); filter: none; }
+@keyframes goldshine { from { background-position: 125% 0; } to { background-position: -125% 0; } }
+@media (prefers-reduced-motion: reduce) { nav .gold { animation: none; background-position: 50% 0; } }

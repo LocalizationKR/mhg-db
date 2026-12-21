@@ -9,7 +9,7 @@ INPUT = os.environ.get("MHG_INPUT", os.path.join(ROOT, "work", "input"))
 HERE = os.path.dirname(__file__)
 
 SITE = "몬스터헌터G (Wii) DB"
-VER = "20261222c"  # 스타일을 바꾸면 올린다 (브라우저에 남은 예전 스타일 방지)
+VER = "20261222d"  # 스타일을 바꾸면 올린다 (브라우저에 남은 예전 스타일 방지)
 MISS = {}  # 사전에 없는 일본어 → 어디서
 
 _cache = {}
@@ -103,7 +103,7 @@ FAV = '<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.p
 CSP = "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self' file:; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file: https://acropils.goatcounter.com; font-src 'self' data: file:; connect-src 'self' https://hitscounter.dev https://acropils.goatcounter.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'\">"
 
 def topbar(file):
-    nav = "".join(f'<a href="{h}"' + (' class="on"' if h == file else "") + f">{n}</a>" for h, n in NAV)
+    nav = "".join(f'<a href="{h}"' + (' class="on"' if h == file else "") + ">" + (f'<span class="gold">{n}</span>' if h == "patch.html" else n) + "</a>" for h, n in NAV)
     return f'<header class="top"><div class="wrap"><a class="logo" href="index.html">{SITE}</a><nav>{nav}</nav></div></header>'
 
 def head(file, title, sub=None, search=False, extra_head=""):
