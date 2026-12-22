@@ -12,10 +12,6 @@ CARDS = [
     ("meals.html", Ico("orange", "meat"), "식사", "식재료 조합 효과"),
     ("patch.html", Ico("green", "tools"), "한글 패치", "받기와 적용 방법"),
 ]
-QUICK = [
-    ("quests.html", "🔒 출현 조건이 있는 퀘스트"), ("bestiary.html#w-silver-rathalos", "리오레우스 희소종 퀘스트 받는 방법"),
-    ("armor.html#special", "특수 피어스 얻는 법"), ("meals.html#ing-index", "식재료 얻는 곳"),
-]
 
 STYLE = """<link rel="stylesheet" href="assets/home.css?v=""" + VER + """">
 """
@@ -57,6 +53,5 @@ def build(count):
 <div class="menu">'''
     for href, ico, t, d in CARDS: s += f'<a href="{href}">{ico}<span><b>{t}</b>{d}</span></a>\n'
     s += '</div>\n<div class="duo"><section><h2>게임 소개</h2>'
-    s += ('<p><b>몬스터헌터G(Wii ver)</b>는 캡콤이 2005년 1월 20일 한국・일본에 PS2 타이틀로 동시 발매<br>PSP 몬스터 헌터 포터블 세컨드 G의 시스템을 계승하여<br>2009년 4월 Nintendo Wii 이식한 타이틀 입니다.<br>여러가지 ' + CONV_BTN + '이 추가되어 쾌적한 플레이를 할 수 있습니다.</p>' + CONV + '</section>\n')
-    s += '<section><h2>바로 찾기</h2><ul>' + "".join(f'<li><a href="{u}">{t}</a></li>' for u, t in QUICK) + '</ul></section></div>\n'
+    s += ('<p><b>몬스터헌터G(Wii ver)</b>는 캡콤이 2005년 1월 20일 한국・일본에 PS2 타이틀로 동시 발매<br>PSP 몬스터 헌터 포터블 세컨드 G의 시스템을 계승하여<br>2009년 4월 Nintendo Wii 이식한 타이틀 입니다.<br>여러가지 ' + CONV_BTN + '이 추가되어 쾌적한 플레이를 할 수 있습니다.</p>' + CONV + '</section></div>\n')
     write("index.html", s + foot('<script src="assets/home.js?v=' + VER + '"></script>\n'))

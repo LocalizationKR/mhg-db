@@ -18,7 +18,7 @@
 .menu .ico { width:32px; height:32px; margin:0; flex:none; } .menu b { display:block; font-size:16px; color:var(--ink); }
 :root[data-theme="light"] .menu .ico.white-icon, :root[data-theme="light"] #hsr .ico.white-icon { filter:drop-shadow(1px 0 0 #3a2f22) drop-shadow(-1px 0 0 #3a2f22) drop-shadow(0 1px 0 #3a2f22) drop-shadow(0 -1px 0 #3a2f22); }
 
-.duo { display:grid; grid-template-columns:3fr 2fr; gap:32px 48px; margin-top:16px; padding:18px 20px; background:var(--card); border:1px solid var(--line); border-radius:8px; }
+.duo { margin-top:16px; padding:18px 20px; background:var(--card); border:1px solid var(--line); border-radius:8px; }
 .duo h2, .duo { text-shadow:none !important; }
 .duo h2 { font-size:18px; margin:0 0 8px; } .duo p { margin:0; line-height:1.9; word-break:keep-all; }
 .duo ul { margin:0; padding:0; list-style:none; } .duo li a { display:inline-block; padding:5px 0; }
@@ -26,5 +26,5 @@
   .htop { gap:14px; margin:20px 0 16px; } .htop img { width:92px; } .htop h1 { font-size:21px; } .htop p { font-size:13px; }
   .menu { grid-template-columns:1fr 1fr; } .menu a { padding:10px 12px; gap:10px; min-height:66px; font-size:12px; } .menu b { font-size:15px; } .menu .ico { width:28px; height:28px; }
   .menu a:last-child { grid-column:1 / -1; }
-  .duo { grid-template-columns:1fr; padding:14px; gap:22px; } .duo li a { padding:8px 0; }
+  .duo { padding:14px; } .duo li a { padding:8px 0; }
 }
