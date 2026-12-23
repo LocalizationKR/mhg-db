@@ -1,5 +1,5 @@
 """한글 패치 번역표(ja→ko) 사전. MHG 패치(1순위) → 공략 수동표 → MH2 패치(보조) 순서로 먼저 들어간 것이 우선."""
-import csv, glob, os, re, unicodedata
+import glob, os, re, unicodedata
 
 MAP = {}
 SRC = {}

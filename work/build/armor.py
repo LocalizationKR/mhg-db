@@ -1,5 +1,5 @@
 """방어구(세트별 페이지) + 스킬"""
-import re, unicodedata
+import unicodedata
 from common import *
 
 PARTS = ["helm", "torso", "arms", "waist", "legs"]
@@ -150,13 +150,6 @@ def set_summary(st, tree):
     return s + "</div>"
 
 # 특수 피어스 얻는 법 (게임 텍스트・퀘스트 자료로 확인한 것 + 일본 대사전 위키)
-def _q(j):
-    import quests
-    u = quests.QLINK.get(j)
-    return f'<a href="{u}">「{T(j, "quest")}」</a>' if u else f"「{T(j, 'quest')}」"
-
-def _m(j): return ILink(j, TJ(j, "", "armor-mat"))
-
 def howto(j):
     if j in ("剣聖のピアス", "剛弾のピアス"):
         return "마을 퀘스트 올 클리어 → 훈련소 전 퀘스트 올 클리어 → 제작에는 노산룡의 발톱, 백은의 뿔, 창화룡의 날개, 앵화룡의 가시 각각 2개씩 필요합니다."
@@ -243,7 +236,7 @@ def build():
     for p in allp:
         s += f'<tr><td><a href="{link.get(p.id, "#")}">{Ico(RC(p.a.get("rarity")), PARTS[p.part])}{TJ(p.name)}</a></td><td>{H(setof.get(p.id, "-"))}</td><td>{PART_KO[p.part]}</td><td>{Rar(S(p.a,"rarity"))}</td><td>{skill_pts(p.a.get("skills", []), " ", False)}</td></tr>\n'
     s += TEND + "</section>\n"
-    s += "<style>section.idx{display:none}body.searching section.idx{display:block}body.searching #special{display:none}#special td{white-space:normal}#special td:nth-child(2){white-space:nowrap}#special td:last-child{min-width:420px;line-height:1.6}#special .mat-ja,#special td:last-child .ja{display:none}</style>\n"
+    s += "<style>section.idx{display:none}body.searching section.idx{display:block}body.searching #special{display:none}#special td{white-space:normal}#special td:nth-child(2){white-space:nowrap}#special td:last-child{min-width:420px;line-height:1.6}#special td:last-child .ja{display:none}</style>\n"
     write("armor.html", s + foot())
     return link, allp, sets
 

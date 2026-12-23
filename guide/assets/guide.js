@@ -1,6 +1,6 @@
 /* 잘못된 주소(깨진 %인코딩)가 들어와도 스크립트가 멈추지 않게 */
 function safeDec(s) { try { return decodeURIComponent(s); } catch (e) { return String(s); } }
-// 몬스터헌터 2 공략 — 검색・일본어 표시 (오프라인 동작)
+// 몬스터헌터G 공략 — 검색・일본어 표시 (오프라인 동작)
 (function () {
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                 set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -50,35 +50,6 @@ function safeDec(s) { try { return decodeURIComponent(s); } catch (e) { return S
     document.body.appendChild(back);
   }
 
-  // 맵: 낮/밤(구조) 탭
-  function showVariant(sec, v) {
-    if (!sec) return;
-    $$(".vtabs button", sec).forEach(function (b) { var on = b.getAttribute("data-v") === v; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
-    $$(".variant", sec).forEach(function (d) { d.classList.toggle("off", d.getAttribute("data-v") !== v); });
-  }
-  function showTime(t) {
-    $$("section.loc").forEach(function (sec) {
-      var b = sec.querySelector('.vtabs button[data-t="' + t + '"]'); if (b) showVariant(sec, b.getAttribute("data-v"));
-    });
-    $$(".daynight button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-all") === t); });
-    store.set("mhg-time", t);
-  }
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest ? e.target.closest("section.loc .vtabs button, .daynight button") : null; if (!b) return;
-    if (b.hasAttribute("data-all")) showTime(b.getAttribute("data-all"));
-    else showVariant(b.closest("section.loc"), b.getAttribute("data-v"));
-  });
-  if (document.querySelector(".daynight")) {
-    var t0 = store.get("mhg-time"); showTime(t0 === "night" ? "night" : "day");
-    // 링크로 숨은 탭 안의 대상에 오면 그 탭을 연다
-    var openHash = function () {
-      var el = hashEl();
-      var v = el && (el.classList.contains("variant") ? el : el.closest(".variant"));
-      if (v) { showVariant(v.closest("section.loc"), v.getAttribute("data-v")); el.scrollIntoView(); }
-    };
-    window.addEventListener("hashchange", openHash); openHash();
-  }
-
   // 지역 채집: 계절(1차) → 지역 → 시간대・등급・종류 필터, 아이템 검색, 아이콘 눌러 채집 창
   if (window.MP) (function () {
     var st = { s: 0, r: 0, q: "", off: {} };
@@ -91,7 +62,6 @@ function safeDec(s) { try { return decodeURIComponent(s); } catch (e) { return S
       return rr[1 + st.s].some(function (x) { return x[0].toLowerCase().indexOf(st.q) >= 0; });
     }
     function apply() {
-      $$(".mseason .se").forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-s") === st.s); });
       $$(".mchip.rk").forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-r") === st.r); });
       $$(".mchip.kd").forEach(function (l) { var k = l.querySelector("input").getAttribute("data-k"); l.classList.toggle("on", !st.off[k]); l.querySelector("input").checked = !st.off[k]; });
       var hitBy = {}, total = 0;
@@ -120,7 +90,7 @@ function safeDec(s) { try { return decodeURIComponent(s); } catch (e) { return S
       if (!rr) h += '<p class="meta">이 등급에서는 채집할 수 없는 포인트입니다.</p>';
       else {
         if (rr[0]) h += '<p class="meta">채집 가능 횟수: <b>' + rr[0] + "</b>회</p>";
-        var cols = window.MPS.map(function (n, i) { return i + 1; });
+        var cols = window.MPS.map(function (_, i) { return i + 1; });
         var names = []; cols.forEach(function (j) { rr[j].forEach(function (x) { if (names.indexOf(x[0]) < 0) names.push(x[0]); }); });
         h += '<table class="wd-stats ptab"><tr><th>아이템</th>' + window.MPS.map(function (n, i) { return '<th class="' + (i === st.s ? "cur" : "") + '">' + n + "</th>"; }).join("") + "</tr>";
         names.forEach(function (nm) {
@@ -133,7 +103,6 @@ function safeDec(s) { try { return decodeURIComponent(s); } catch (e) { return S
     }
     document.addEventListener("click", function (e) {
       var t = e.target;
-      var se = t.closest(".mseason .se"); if (se) { st.s = +se.getAttribute("data-s"); apply(); return; }
       var rg = t.closest(".mregion .rg"); if (rg) { showRegion(rg.getAttribute("data-loc")); return; }
       var rk = t.closest(".mchip.rk"); if (rk) { st.r = +rk.getAttribute("data-r"); apply(); return; }
       var all = t.closest(".mchip.all"); if (all) { var on = all.getAttribute("data-all") === "1"; $$(".mchip.kd input").forEach(function (i) { setKind(i, on); }); apply(); return; }
@@ -201,17 +170,17 @@ function safeDec(s) { try { return decodeURIComponent(s); } catch (e) { return S
       var regEl = hs || document.querySelector("section.loc:not(.off)");
       var hitsIn = function () { apply(); return regEl ? regEl.querySelectorAll(".mapbox .pt.hit, .xpt.hit").length : 0; };
       if (!hitsIn()) {
-        var s0 = st.s, r0 = st.r, found = false;
+        var s1 = st.s, r1 = st.r, found = false;
         for (var rr = 0; rr < window.MPR.length && !found; rr++) for (var ss = 0; ss < window.MPS.length && !found; ss++) { st.r = rr; st.s = ss; if (hitsIn()) found = true; }
-        if (!found) { st.s = s0; st.r = r0; }
+        if (!found) { st.s = s1; st.r = r1; }
       }
     }
     apply();
     if (itemArrive) setTimeout(function () {
-      var first = document.querySelector("section.loc:not(.off) .variant:not(.off) .mapbox .pt.hit") || document.querySelector("section.loc:not(.off) .mapbox .pt.hit");
-      if (first) { var vv = first.closest(".variant"); if (vv && vv.classList.contains("off")) showVariant(vv.closest("section.loc"), vv.getAttribute("data-v")); first.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      var first = document.querySelector("section.loc:not(.off) .mapbox .pt.hit");
+      if (first) first.scrollIntoView({ block: "center", behavior: "smooth" });
     }, 150);
-    var hp = /^#p-(.+)$/.exec(location.hash); if (hp && window.MP[safeDec(hp[1])]) { var pb = document.querySelector('[data-p="' + safeDec(hp[1]) + '"]'); if (pb) { var ls = pb.closest("section.loc"); if (ls) showRegion(ls.id); var vv = pb.closest(".variant"); if (vv) showVariant(vv.closest("section.loc"), vv.getAttribute("data-v")); } openP(safeDec(hp[1])); }
+    var hp = /^#p-(.+)$/.exec(location.hash); if (hp && window.MP[safeDec(hp[1])]) { var pb = document.querySelector('[data-p="' + safeDec(hp[1]) + '"]'); if (pb) { var ls = pb.closest("section.loc"); if (ls) showRegion(ls.id); } openP(safeDec(hp[1])); }
   })();
 
   // 여러 단 탭 (퀘스트: 마을 → 분류). 버튼 묶음 .gtabs[data-g] ↔ 패널 .gpanel[data-g][data-t]
@@ -260,7 +229,7 @@ function safeDec(s) { try { return decodeURIComponent(s); } catch (e) { return S
     var wq = document.getElementById("wq"), wqn = document.getElementById("wqn"), wt;
     wq.addEventListener("input", function () {
       clearTimeout(wt); wt = setTimeout(function () {
-        var s = wq.value.trim().toLowerCase(), first = null, n = 0, cls = null;
+        var s = wq.value.trim().toLowerCase(), first = null, n = 0;
         $$(".wn").forEach(function (b) { b.classList.remove("hit", "dim"); });
         if (s) {
           var cur = document.querySelector("section.wcls:not(.off)");

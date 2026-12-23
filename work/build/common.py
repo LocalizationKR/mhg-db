@@ -9,7 +9,7 @@ INPUT = os.environ.get("MHG_INPUT", os.path.join(ROOT, "work", "input"))
 HERE = os.path.dirname(__file__)
 
 SITE = "몬스터헌터G (Wii) DB"
-VER = "20261224d"  # 스타일을 바꾸면 올린다 (브라우저에 남은 예전 스타일 방지)
+VER = "20261224e"  # 스타일을 바꾸면 올린다 (브라우저에 남은 예전 스타일 방지)
 MISS = {}  # 사전에 없는 일본어 → 어디서
 
 _cache = {}
@@ -108,9 +108,7 @@ def topbar(file):
 
 def head(file, title, sub=None, search=False, extra_head=""):
     s = ('<!doctype html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
-         + CSP + "\n" + FAV + "\n" + f"<title>{H(title)} | {SITE}</title>\n" if title != SITE else
-         '<!doctype html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
-         + CSP + "\n" + FAV + "\n" + f"<title>{SITE}</title>\n")
+         + CSP + "\n" + FAV + "\n<title>" + (SITE if title == SITE else f"{H(title)} | {SITE}") + "</title>\n")
     s += '<link rel="stylesheet" href="assets/guide.css?v=' + VER + '">\n<link rel="stylesheet" href="assets/icons.css">\n<script src="assets/theme.js?v=' + VER + '"></script>\n' + extra_head + "</head><body>\n"
     s += topbar(file) + '\n<main class="wrap">\n<h1>' + H(title) + "</h1>\n"
     if sub: s += f'<p class="sub">{sub}</p>\n'
