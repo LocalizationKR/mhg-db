@@ -657,3 +657,8 @@ nav a:hover .gold { filter: drop-shadow(0 0 6px rgba(255, 215, 110, .7)); }
 header.top { border-bottom:0; padding-bottom:5px; }
 header.top::after { content:""; position:absolute; left:0; right:0; top:calc(100% - 3px); height:5px; background:url(../images/band.webp?c) 0 0 / auto 100% repeat-x; pointer-events:none; }
 footer { background:var(--fill); border:10px solid transparent; border-image:var(--frame); border-radius:0; }
+/* 홈이 아닌 모든 탭: 본문 전체를 의뢰서 창 테두리로 감싼다. 바닥글은 창 안에서 줄 하나로만 나눈다 */
+main.wrap:not(.home) { box-sizing:border-box; width:calc(100% - 32px); max-width:1300px; margin:26px auto 40px; padding:0 18px 4px; border:10px solid transparent; border-image:var(--frame); background:linear-gradient(var(--bg) 0 0) 50% / calc(100% - 4px) calc(100% - 4px) no-repeat border-box; }
+main.wrap:not(.home) > h1:first-child { margin-top:20px; }
+main.wrap:not(.home) footer { margin:36px 0 0; padding:14px 0; background:none; border:0; border-top:1px solid var(--line); }
+@media (max-width:900px) { main.wrap:not(.home) { width:calc(100% - 4px); margin:18px auto 28px; padding:0 6px 2px; } }
