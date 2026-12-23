@@ -9,7 +9,7 @@ INPUT = os.environ.get("MHG_INPUT", os.path.join(ROOT, "work", "input"))
 HERE = os.path.dirname(__file__)
 
 SITE = "몬스터헌터G (Wii) DB"
-VER = "20261224b"  # 스타일을 바꾸면 올린다 (브라우저에 남은 예전 스타일 방지)
+VER = "20261224c"  # 스타일을 바꾸면 올린다 (브라우저에 남은 예전 스타일 방지)
 MISS = {}  # 사전에 없는 일본어 → 어디서
 
 _cache = {}
