@@ -5,7 +5,7 @@
   var norm = function (s) { return s.toLowerCase().replace(/[\s・·()「」!！]/g, ""); };
   function load() {
     if (state) return; state = 1;
-    var s = document.createElement("script"); s.src = "assets/search-data.js?v=20261222";
+    var s = document.createElement("script"); s.src = "assets/search-data.js?v=20261224";
     s.onload = function () { window.SRCH.forEach(function (r) { r.k = norm(r[1]); r.j = norm(r[2]); }); state = 2; run(); };
     s.onerror = function () { state = 0; msg("검색 자료를 불러오지 못했습니다. 다시 입력해 주세요."); };
     document.head.appendChild(s);

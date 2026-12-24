@@ -115,6 +115,8 @@ def load_all(mhg_trans, mh2_dict_tsv, manual_tsvs, mh2_trans):
     for n in MH2_ORDER:
         p = os.path.join(mh2_trans, n + ".tsv")
         if os.path.exists(p): load_pairs(p, "mh2")
+    for k, v in MAP.items():  # 한국에서 부르는 이름으로 통일 (12-24 사용자)
+        if "파미통" in v: MAP[k] = v.replace("파미통", "패미통")
 
 def get(ja):
     return MAP.get(key(ja))
