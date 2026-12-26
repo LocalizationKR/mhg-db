@@ -4,7 +4,7 @@ from common import *
 REL = "https://github.com/LocalizationKR/mhg-db/releases/latest"
 ZIP = "https://github.com/LocalizationKR/mhg-db/releases/latest/download/MHG_Wii_Korean_Patch.zip"
 # PC 실행기는 따로 낸 릴리즈(pc-v*). "latest"로 표시하지 말 것: 위 ZIP 링크가 latest의 패치 zip을 받는다.
-PC_TAG = "pc-v1.0"
+PC_TAG = "pc-v1.1"
 PC_REL = f"https://github.com/LocalizationKR/mhg-db/releases/tag/{PC_TAG}"
 PC_ZIP = f"https://github.com/LocalizationKR/mhg-db/releases/download/{PC_TAG}/MHG_KR_PC.zip"
 
