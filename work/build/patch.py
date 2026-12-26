@@ -54,7 +54,7 @@ def build():
     s += '<ol><li>받은 zip을 원하는 폴더에 풀고 <b>MHG.exe</b>를 실행합니다.</li>'
     s += '<li>직접 가지고 있는 원본 게임 파일(RVZ / ISO / WBFS / WIA)의 <b>위치</b>를 고릅니다. 원본은 그 자리에 두고 읽기만 합니다.</li>'
     s += '<li>한글 패치를 자동으로 받아 적용합니다. 진행률이 100%가 되면 <b>게임 시작</b>을 누릅니다.</li></ol>'
-    s += '<img class="pimg" style="max-width:360px" src="images/patch/pc_launcher.webp" alt="PC 실행기 화면" loading="lazy">'
+    s += '<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center"><figure style="margin:0;flex:0 1 300px"><img class="pimg" src="images/patch/pc_launcher.webp" alt="PC 실행기 화면" loading="lazy"><figcaption style="text-align:center">PC 실행기</figcaption></figure><figure style="margin:0;flex:1 1 320px;max-width:560px"><img class="pimg" src="images/patch/online_single.webp" alt="온라인 싱글 모드 공지 화면" loading="lazy"><figcaption style="text-align:center">온라인 싱글 접속 화면</figcaption></figure></div>'
     s += '<ul><li><b>기본</b>: 마을・훈련소</li><li><b>온라인 싱글</b>: 내 PC 안에서만 도는 서버로 온라인 집회소와 이벤트 퀘스트를 혼자 합니다. 집회소・이벤트 몬스터의 체력은 원래의 1/4입니다. <b style="color:#e5484d">온라인 싱글에서는 터보(배속) 모드를 쓰지 마세요. 게임이 튕깁니다.</b> Tab 키를 누르고 있으면 배속이 됩니다.</li></ul>'
     s += '<p class="note">처음 준비할 때 인터넷 연결과 빈 공간 4GB가 필요합니다. 코드 서명이 없어 Windows가 처음 실행 때 경고를 보일 수 있습니다. 연결을 마친 실행기 폴더에는 게임에서 꺼낸 파일이 있으니 폴더째 공유하지 마십시오.</p></section>\n'
 
